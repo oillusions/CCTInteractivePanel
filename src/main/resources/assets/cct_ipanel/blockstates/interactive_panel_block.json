@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "cct_ipanel:block/interactive_panel_block",
+      "y": 180.0
+    },
+    "facing=north": {
+      "model": "cct_ipanel:block/interactive_panel_block"
+    },
+    "facing=east": {
+      "model": "cct_ipanel:block/interactive_panel_block",
+      "y": 90.0
+    },
+    "facing=west": {
+      "model": "cct_ipanel:block/interactive_panel_block",
+      "y": 270.0
+    },
+    "facing=up": {
+      "model": "cct_ipanel:block/interactive_panel_block",
+      "x": 270.0
+    },
+    "facing=down": {
+      "model": "cct_ipanel:block/interactive_panel_block",
+      "x": 90.0
+    }
+  }
+}

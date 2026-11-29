@@ -1,0 +1,115 @@
+package cn.oillusions.cct_ipanel.content.interactive_panel.element;
+
+import cn.oillusions.cct_ipanel.CCTInteractivePanel;
+import cn.oillusions.cct_ipanel.content.interactive_panel.Element;
+import cn.oillusions.cct_ipanel.content.interactive_panel.ElementType;
+import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelGraphics;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.NotNull;
+
+public class TextureElement extends Element {
+    protected final Minecraft mc;
+    protected ResourceLocation key;
+    protected int x;
+    protected int y;
+    protected int width;
+    protected int height;
+    protected float u;
+    protected float v;
+
+    public static final MapCodec<TextureElement> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+        Codec.STRING.fieldOf("key").forGetter(e -> e.getKey().toString()),
+        Codec.INT.fieldOf("x").forGetter(TextureElement::getX),
+        Codec.INT.fieldOf("y").forGetter(TextureElement::getY),
+        Codec.INT.fieldOf("width").forGetter(TextureElement::getWidth),
+        Codec.INT.fieldOf("height").forGetter(TextureElement::getHeight),
+        Codec.FLOAT.fieldOf("u").forGetter(TextureElement::getU),
+        Codec.FLOAT.fieldOf("v").forGetter(TextureElement::getV)
+    ).apply(i, TextureElement::new));
+    public static final ElementType<TextureElement> TYPE = new ElementType<>(CCTInteractivePanel.modLoc("texture"), CODEC);
+
+    public TextureElement(
+        @NotNull ResourceLocation key,
+        int x,
+        int y,
+        int width,
+        int height,
+        float u,
+        float v
+    ) {
+        this.mc = Minecraft.getInstance();
+        this.key = key;
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+        this.u = u;
+        this.v = v;
+    }
+
+    public TextureElement(
+        @NotNull String key,
+        int x,
+        int y,
+        int width,
+        int height,
+        float u,
+        float v
+    ) {
+        this(
+            ResourceLocation.parse(key),
+            x, y,
+            width, height,
+            u, v
+        );
+    }
+
+    public ResourceLocation getKey() { return key; }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public int getWidth() { return width; }
+
+    public int getHeight() { return height; }
+
+    public float getU() { return u; }
+
+    public float getV() { return v; }
+
+    public void setKey(ResourceLocation newKey) { this.key = newKey; }
+
+    public void setX(int newX) {
+        this.x = newX;
+    }
+
+    public void setY(int newY) {
+        this.y = newY;
+    }
+
+    public void setWidth(int newWidth) { this.width = newWidth; }
+
+    public void setHeight(int newHeight) { this.height = newHeight; }
+
+    public void setU(float newU) { this.u = newU; }
+
+    public void setV(float newV) { this.v = newV; }
+
+    @Override
+    public void render(@NotNull InteractivePanelGraphics graphics) {
+    }
+
+    @Override
+    public ElementType<?> getType() {
+        return TYPE;
+    }
+}

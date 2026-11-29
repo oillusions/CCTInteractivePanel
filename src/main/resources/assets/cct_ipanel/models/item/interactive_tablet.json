@@ -1,0 +1,56 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "cct_ipanel:item/interactive_tablet",
+		"particle": "cct_ipanel:item/interactive_tablet"
+	},
+	"elements": [
+		{
+			"name": "cct_ipanel:item/interactive_tablet",
+			"from": [2, 4, 7],
+			"to": [14, 12, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 6, 4], "texture": "#0"},
+				"east": {"uv": [6, 2, 7, 6], "texture": "#0"},
+				"south": {"uv": [0, 4, 6, 8], "texture": "#0"},
+				"west": {"uv": [6, 6, 7, 10], "texture": "#0"},
+				"up": {"uv": [6, 0, 12, 1], "texture": "#0"},
+				"down": {"uv": [6, 1, 12, 2], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [-17, 0, 0],
+			"translation": [-6, 4, 0]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [-17, 0, 0],
+			"translation": [-6, 4, 0]
+		},
+		"firstperson_righthand": {
+			"rotation": [-17, 0, 0],
+			"translation": [-6, 4, 0]
+		},
+		"firstperson_lefthand": {
+			"rotation": [-17, 0, 0],
+			"translation": [-6, 4, 0]
+		},
+		"head": {
+			"translation": [0, 7.25, -7.25]
+		}
+	},
+	"groups": [
+		{
+			"name": "cct_ipanel:item/interactive_tablet",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		}
+	]
+}
