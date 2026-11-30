@@ -11,27 +11,29 @@ import java.util.UUID;
 
 public class InteractivePanelState {
     private final UUID ID;
+    private final InteractivePanelStateManager manager;
     private final Map<Long, Element> elements = new HashMap<>();
     private long counter = 0;
 
-    public InteractivePanelState(UUID ID) {
+    public InteractivePanelState(UUID ID, InteractivePanelStateManager manager) {
         this.ID = ID;
+        this.manager = manager;
     }
 
-    public <E extends Element> long addElement(@NotNull E element) {
+    public <E extends Element> Element addElement(@NotNull E element) {
         long newID = counter++;
         elements.put(newID, element);
         if (!elements.containsKey(newID)) {
-            counter = newID;
-            return -1;
+            return null;
         }
         element.setState(this);
+        element.setID(newID);
         CCTInteractivePanel.getStateManager().setDirty(this);
-        return newID;
+        return element;
     }
 
     public void setDirty() {
-        CCTInteractivePanel.getStateManager().setDirty(this);
+        manager.setDirty(this);
     }
 
     public void clearDirty() {

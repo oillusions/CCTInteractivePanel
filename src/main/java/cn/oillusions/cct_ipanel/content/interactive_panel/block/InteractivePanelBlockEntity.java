@@ -26,7 +26,7 @@ public class InteractivePanelBlockEntity extends BlockEntity {
 
     public InteractivePanelBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(AllBlockEntities.INTERACTIVE_PANEL_BLOCK_ENTITY.get(), blockPos, blockState);
-        resize(new InteractivePanelStructure(null, null), false);
+        resize(false);
     }
 
     @NotNull
@@ -51,22 +51,22 @@ public class InteractivePanelBlockEntity extends BlockEntity {
             BlockPos upBlockPos = blockPos.offset(Utils.upVec3i(facing));
             BlockPos downBlockPos = blockPos.offset(Utils.downVec3i(facing));
             if (level.getBlockEntity(leftBlockPos) instanceof InteractivePanelBlockEntity nBe) {
-                if (!origins.contains(nBe)) {
+                if (!origins.contains(nBe) && nBe.getBlockState() == blockState) {
                     queue.add(nBe);
                 }
             }
             if (level.getBlockEntity(rightBlockPos) instanceof InteractivePanelBlockEntity nBe) {
-                if (!origins.contains(nBe)) {
+                if (!origins.contains(nBe) && nBe.getBlockState() == blockState) {
                     queue.add(nBe);
                 }
             }
             if (level.getBlockEntity(upBlockPos) instanceof InteractivePanelBlockEntity nBe) {
-                if (!origins.contains(nBe)) {
+                if (!origins.contains(nBe) && nBe.getBlockState() == blockState) {
                     queue.add(nBe);
                 }
             }
             if (level.getBlockEntity(downBlockPos) instanceof InteractivePanelBlockEntity nBe) {
-                if (!origins.contains(nBe)) {
+                if (!origins.contains(nBe) && nBe.getBlockState() == blockState) {
                     queue.add(nBe);
                 }
             }
@@ -74,7 +74,7 @@ public class InteractivePanelBlockEntity extends BlockEntity {
         return origins;
     }
 
-    public void resize(@NotNull InteractivePanelStructure target, boolean isRemove) {
+    public void resize(boolean isRemove) {
         if (level == null) return;
 
         Queue<InteractivePanelBlockEntity> members = new ArrayDeque<>(discover(this));
@@ -121,7 +121,7 @@ public class InteractivePanelBlockEntity extends BlockEntity {
 
     @Override
     public void setRemoved() {
-        resize(new InteractivePanelStructure(null, stateID), true);
+        resize(true);
         super.setRemoved();
     }
 
@@ -155,7 +155,7 @@ public class InteractivePanelBlockEntity extends BlockEntity {
     @Nullable
     public InteractivePanelStructure getStructure() {
         if (structure == null) {
-            resize(new InteractivePanelStructure(null, stateID), false);
+            resize(false);
         }
         return structure;
     }

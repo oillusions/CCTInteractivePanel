@@ -7,11 +7,12 @@ import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelGraphi
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dan200.computercraft.api.lua.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 
-public class TextureElement extends Element {
+public class TextureElement extends Element implements IDynamicLuaObject {
     protected ResourceLocation key;
     protected int x;
     protected int y;
@@ -19,6 +20,16 @@ public class TextureElement extends Element {
     protected int height;
     protected float u;
     protected float v;
+
+    public static final String[] FUNCTIONS = {
+        "getKey", "setKey",
+        "getX", "setX",
+        "getX", "setY",
+        "getWidth", "setWidth",
+        "getHeight", "setHeight",
+        "getU", "setU",
+        "getV", "setV"
+    };
 
     public static final MapCodec<TextureElement> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
         Codec.STRING.fieldOf("key").forGetter(e -> e.getKey().toString()),
@@ -122,10 +133,77 @@ public class TextureElement extends Element {
 
     @Override
     public void render(@NotNull InteractivePanelGraphics graphics) {
+        graphics.blit(key, x, y, u, v, width, height, width, height);
     }
 
     @Override
     public ElementType<?> getType() {
         return TYPE;
+    }
+
+    @Override
+    public String @NotNull [] getMethodNames() {
+        return FUNCTIONS;
+    }
+
+    @Override
+    @NotNull
+    public MethodResult callMethod(
+        @NotNull ILuaContext context,
+        int i,
+        @NotNull IArguments args
+    ) throws LuaException {
+        switch (i) {
+            case 0 -> { return MethodResult.of(getKey()); }
+            case 2 -> { return MethodResult.of(getX()); }
+            case 4 -> { return MethodResult.of(getY()); }
+            case 6 -> { return MethodResult.of(getWidth()); }
+            case 8 -> { return MethodResult.of(getHeight()); }
+            case 10 -> { return MethodResult.of(getU()); }
+            case 12 -> { return MethodResult.of(getV()); }
+            case 1 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof String newKey) {
+                    setKey(ResourceLocation.parse(newKey));
+                }
+            }
+            case 3 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Number newX) {
+                    setX(newX.intValue());
+                }
+            }
+            case 5 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Number newY) {
+                    setY(newY.intValue());
+                }
+            }
+            case 7 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Number newWidth) {
+                    setWidth(newWidth.intValue());
+                }
+            }
+            case 9 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Number newHeight) {
+                    setHeight(newHeight.intValue());
+                }
+            }
+            case 11 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Number newU) {
+                    setU(newU.floatValue());
+                }
+            }
+            case 13 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Number newV) {
+                    setV(newV.floatValue());
+                }
+            }
+        }
+        return MethodResult.of();
     }
 }

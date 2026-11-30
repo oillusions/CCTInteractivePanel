@@ -25,7 +25,7 @@ public class InteractivePanelStateManager {
     public InteractivePanelState getState(UUID stateID) {
         if (stateID == null) return null;
         if (!interactivePanelStates.containsKey(stateID)) {
-            InteractivePanelState newState = new InteractivePanelState(stateID);
+            InteractivePanelState newState = new InteractivePanelState(stateID, this);
             interactivePanelStates.put(stateID, newState);
             if (interactivePanelStates.containsKey(stateID)) {
                 reverses.put(newState, stateID);

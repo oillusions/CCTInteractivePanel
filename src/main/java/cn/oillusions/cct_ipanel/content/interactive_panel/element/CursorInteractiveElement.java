@@ -17,6 +17,10 @@ public class CursorInteractiveElement extends Element {
     protected int height;
     protected int cursorX;
     protected int cursorY;
+    protected boolean isLeftPressed = false;
+    protected boolean isRightPressed = false;
+    protected boolean isMiddlePressed = false;
+    protected int wheelValue = 0;
 
     public static final MapCodec<CursorInteractiveElement> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
         Codec.INT.fieldOf("x").forGetter(CursorInteractiveElement::getX),
@@ -42,7 +46,11 @@ public class CursorInteractiveElement extends Element {
     protected CursorInteractiveElement(
         int x, int y,
         int width, int height,
-        int cursorX, int cursorY
+        int cursorX, int cursorY,
+        boolean leftPressed,
+        boolean rightPressed,
+        boolean middlePressed,
+        int wheelValue
     ) {
         this.x = x;
         this.y = y;
@@ -50,6 +58,24 @@ public class CursorInteractiveElement extends Element {
         this.height = height;
         this.cursorX = cursorX;
         this.cursorY = cursorY;
+        this.isLeftPressed = leftPressed;
+        this.isRightPressed = rightPressed;
+        this.isMiddlePressed = middlePressed;
+        this.wheelValue = wheelValue;
+    }
+
+    protected CursorInteractiveElement(
+        int x, int y,
+        int width, int height,
+        int cursorX, int cursorY
+    ) {
+        this(
+            x, y,
+            width, height,
+            cursorX, cursorY,
+            false, false, false,
+            0
+        );
     }
 
     public int getX() {

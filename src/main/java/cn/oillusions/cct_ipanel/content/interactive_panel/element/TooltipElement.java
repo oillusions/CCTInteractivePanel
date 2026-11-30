@@ -7,14 +7,21 @@ import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelGraphi
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dan200.computercraft.api.lua.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 
-public class TooltipElement extends Element {
+public class TooltipElement extends Element implements IDynamicLuaObject {
     protected String content;
     protected int x;
     protected int y;
+
+    public static final String[] FUNCTIONS = {
+        "getContent", "setContent",
+        "getX", "setX",
+        "getY", "setY"
+    };
 
     public static final MapCodec<TooltipElement> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
         Codec.STRING.fieldOf("content").forGetter(TooltipElement::getContent),
@@ -68,5 +75,43 @@ public class TooltipElement extends Element {
     @Override
     public ElementType<?> getType() {
         return TYPE;
+    }
+
+    @Override
+    public String @NotNull [] getMethodNames() {
+        return FUNCTIONS;
+    }
+
+    @Override
+    @NotNull
+    public MethodResult callMethod(
+        @NotNull ILuaContext context,
+        int i,
+        @NotNull IArguments args
+    ) throws LuaException {
+        switch (i) {
+            case 0 -> { return MethodResult.of(getContent()); }
+            case 2 -> { return MethodResult.of(getX()); }
+            case 4 -> { return MethodResult.of(getY()); }
+            case 1 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof String newContent) {
+                    setContent(newContent);
+                }
+            }
+            case 3 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Number newX) {
+                    setX(newX.intValue());
+                }
+            }
+            case 5 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Number newY) {
+                    setY(newY.intValue());
+                }
+            }
+        }
+        return MethodResult.of();
     }
 }

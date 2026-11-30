@@ -5,22 +5,27 @@ import cn.oillusions.cct_ipanel.content.interactive_panel.Element;
 import cn.oillusions.cct_ipanel.content.interactive_panel.ElementType;
 import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelGraphics;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dan200.computercraft.api.lua.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
-public class LabelElement extends Element {
+public class LabelElement extends Element implements IDynamicLuaObject {
     protected String content;
     protected int x;
     protected int y;
     protected int color;
     protected boolean shadow;
+
+    public static final String[] FUNCTIONS = {
+        "getContent", "setContent",
+        "getX", "setX", "getY", "setY",
+        "getColor", "setColor",
+        "isShadow", "setShadow"
+    };
 
     public static final MapCodec<LabelElement> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
         Codec.STRING.fieldOf("content").forGetter(LabelElement::getContent),
@@ -87,16 +92,6 @@ public class LabelElement extends Element {
         setDirty();
     }
 
-    public void enableShadow() {
-        this.shadow = true;
-        setDirty();
-    }
-
-    public void disableShadow() {
-        this.shadow = false;
-        setDirty();
-    }
-
     public void setShadow(boolean newState) {
         this.shadow = newState;
         setDirty();
@@ -110,5 +105,57 @@ public class LabelElement extends Element {
     @Override
     public ElementType<?> getType() {
         return TYPE;
+    }
+
+    @Override
+    public String @NonNull [] getMethodNames() {
+        return FUNCTIONS;
+    }
+
+    @Override
+    @NotNull
+    public MethodResult callMethod(
+        @NotNull ILuaContext context,
+        int i,
+        @NotNull IArguments args
+    ) throws LuaException {
+        switch (i) {
+            case 0 -> { return MethodResult.of(getContent()); }
+            case 2 -> { return MethodResult.of(getX()); }
+            case 4 -> { return MethodResult.of(getY()); }
+            case 6 -> { return MethodResult.of(getColor()); }
+            case 8 -> { return MethodResult.of(isShadow()); }
+            case 1 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof String newContent) {
+                    setContent(newContent);
+                }
+            }
+            case 3 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Number newX) {
+                    setX(newX.intValue());
+                }
+            }
+            case 5 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Number newY) {
+                    setY(newY.intValue());
+                }
+            }
+            case 7 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Number newColor) {
+                    setColor(newColor.intValue());
+                }
+            }
+            case 9 -> {
+                if (args.count() == 0) throw new LuaException("赋值参数为空");
+                if (args.get(0) instanceof Boolean newState) {
+                    setShadow(newState);
+                }
+            }
+        }
+        return MethodResult.of();
     }
 }
