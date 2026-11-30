@@ -1,12 +1,11 @@
 package cn.oillusions.cct_ipanel.content.interactive_panel;
 
+import dan200.computercraft.api.lua.IDynamicLuaObject;
 import org.jetbrains.annotations.NotNull;
 
-public abstract class Element {
+public abstract class Element implements IDynamicLuaObject {
     private long ID;
     protected InteractivePanelState state;
-    protected boolean isDirty = true;
-    protected boolean isRemove = false;
 
     public abstract void render(@NotNull InteractivePanelGraphics graphics);
 
@@ -15,29 +14,34 @@ public abstract class Element {
     }
 
     public void setID(long ID) { this.ID = ID; }
-    public long getID() { return ID; }
+    public long ID() { return ID; }
 
     public boolean isDirty() {
-        return isDirty;
+        if (state == null) return false;
+        return state.isDirty(this);
     }
 
     public boolean isRemove() {
-        return isRemove;
+        if (state == null) return true;
+        return state.isRemove(this);
     }
 
     public void setRemove() {
-        isRemove = true;
+        if (state != null) {
+            state.setRemove(this);
+        }
     }
 
     public void setDirty() {
-        isDirty = true;
         if (state != null) {
-            state.setDirty();
+            state.setDirty(this);
         }
     }
 
     public void clearDirty() {
-        isDirty = false;
+        if (state != null) {
+            state.clearDirty(this);
+        }
     }
 
     public abstract ElementType<?> getType();

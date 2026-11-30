@@ -7,6 +7,10 @@ import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelGraphi
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dan200.computercraft.api.lua.IArguments;
+import dan200.computercraft.api.lua.ILuaContext;
+import dan200.computercraft.api.lua.LuaException;
+import dan200.computercraft.api.lua.MethodResult;
 import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.NotNull;
 
@@ -115,5 +119,20 @@ public class CursorInteractiveElement extends Element {
     @Override
     public ElementType<?> getType() {
         return TYPE;
+    }
+
+    @Override
+    public String @NotNull [] getMethodNames() {
+        return new String[0];
+    }
+
+    @Override
+    @NotNull
+    public MethodResult callMethod(
+        @NotNull ILuaContext iLuaContext,
+        int i,
+        @NotNull IArguments iArguments
+    ) throws LuaException {
+        return MethodResult.of();
     }
 }

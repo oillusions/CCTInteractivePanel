@@ -8,12 +8,16 @@ import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -43,7 +47,7 @@ public class InteractivePanelBlockEntityRenderer implements BlockEntityRenderer<
             .setWriteMaskState(RenderStateShard.COLOR_DEPTH_WRITE)
             .createCompositeState(false)
     );
-    private final MultiBufferSource.BufferSource bufferSource = MultiBufferSource.immediate(new ByteBufferBuilder(10240));
+    private final MultiBufferSource.BufferSource bufferSource = MultiBufferSource.immediate(new ByteBufferBuilder(1048576));
     private final InteractivePanelGraphics graphics = new InteractivePanelGraphics(mc, bufferSource);
     private final InteractivePanelRenderer iPanelRenderer = new InteractivePanelRenderer();
 
@@ -90,7 +94,6 @@ public class InteractivePanelBlockEntityRenderer implements BlockEntityRenderer<
         var oldVertexSorting = RenderSystem.getVertexSorting();
         var oldLineWidth = RenderSystem.getShaderLineWidth();
         var target = getTarget();
-
         var uv = be.LogicalUV();
 
         RenderSystem.setProjectionMatrix(new Matrix4f().ortho(
@@ -110,7 +113,6 @@ public class InteractivePanelBlockEntityRenderer implements BlockEntityRenderer<
         InteractivePanelState state = be.interactivePanelState();
         if (state != null) {
             iPanelRenderer.render(graphics, getTarget(), state, 0, 0);
-            graphics.flush();
         }
 
         target.unbindWrite();

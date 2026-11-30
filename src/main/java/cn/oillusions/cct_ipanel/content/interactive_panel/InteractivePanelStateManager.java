@@ -14,78 +14,88 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class InteractivePanelStateManager {
-    protected final Map<UUID, InteractivePanelState> interactivePanelStates = new HashMap<>();
-    protected final Map<InteractivePanelState, UUID> reverses = new HashMap<>();
-    protected final Set<InteractivePanelState> dirtyQueue = new HashSet<>();
-    protected final Set<InteractivePanelState> removeQueue = new HashSet<>();
+    protected final Map<UUID, InteractivePanelState> states = new HashMap<>();
+    protected final Set<InteractivePanelState> dirtySet = new HashSet<>();
+    protected final Set<InteractivePanelState> removeSet = new HashSet<>();
 
     public InteractivePanelStateManager() {}
 
     @Nullable
     public InteractivePanelState getState(UUID stateID) {
         if (stateID == null) return null;
-        if (!interactivePanelStates.containsKey(stateID)) {
+        if (!states.containsKey(stateID)) {
             InteractivePanelState newState = new InteractivePanelState(stateID, this);
-            interactivePanelStates.put(stateID, newState);
-            if (interactivePanelStates.containsKey(stateID)) {
-                reverses.put(newState, stateID);
+            states.put(stateID, newState);
+            if (states.containsKey(stateID)) {
                 return newState;
             }
             return null;
         }
-        return interactivePanelStates.get(stateID);
+        return states.get(stateID);
     }
 
-    public void setDirty(InteractivePanelState state) {
-        dirtyQueue.add(state);
+    public void setDirty(@NotNull InteractivePanelState state) {
+        if (states.containsKey(state.ID())) {
+            dirtySet.add(state);
+        }
     }
     public void setDirty(UUID id) {
-        if (interactivePanelStates.containsKey(id)) {
-            dirtyQueue.add(interactivePanelStates.get(id));
+        if (states.containsKey(id)) {
+            dirtySet.add(states.get(id));
         }
     }
 
-    public void remove(InteractivePanelState state) {
-        if (interactivePanelStates.containsValue(state)) {
-            removeQueue.add(state);
+    public void clearDirty(@NotNull InteractivePanelState state) {
+        dirtySet.remove(state);
+    }
+
+    public void clearDirty(UUID ID) {
+        if (states.containsKey(ID)) {
+            dirtySet.remove(states.get(ID));
+        }
+    }
+
+    public void remove(@NotNull InteractivePanelState state) {
+        if (states.containsKey(state.ID())) {
+            removeSet.add(state);
         }
     }
 
     public void remove(UUID id) {
-        if (interactivePanelStates.containsKey(id)) {
-            removeQueue.add(interactivePanelStates.get(id));
+        if (states.containsKey(id)) {
+            removeSet.add(states.get(id));
         }
     }
 
     public void sync() {
-        if (removeQueue.isEmpty() && dirtyQueue.isEmpty()) return;
+        if (removeSet.isEmpty() && dirtySet.isEmpty()) return;
 
         CompoundTag syncTag = new CompoundTag();
-        ListTag removes = new ListTag();
-        for (InteractivePanelState state : removeQueue) {
-            CompoundTag content = new CompoundTag();
-            content.putUUID("id", reverses.get(state));
-            removes.add(content);
-            dirtyQueue.remove(state);
-            removeQueue.remove(state);
-            interactivePanelStates.remove(reverses.get(state));
-            reverses.remove(state);
-        }
-        if (!removes.isEmpty()) {
+
+        if (!removeSet.isEmpty()) {
+            ListTag removes = new ListTag();
+            for (InteractivePanelState state : removeSet) {
+                CompoundTag content = new CompoundTag();
+                content.putUUID("id", state.ID());
+                removes.add(content);
+                states.remove(state.ID());
+                dirtySet.remove(state);
+            }
+            removeSet.clear();
             syncTag.put("removes", removes);
         }
 
-        ListTag updates = new ListTag();
-        for (InteractivePanelState state : dirtyQueue) {
-            CompoundTag stateTag = new CompoundTag();
+        if (!dirtySet.isEmpty()) {
+            ListTag updates = new ListTag();
+            for (InteractivePanelState state : dirtySet) {
+                CompoundTag stateTag = new CompoundTag();
 
-            stateTag.putUUID("id", state.ID());
-            stateTag.put("content", state.sync(false));
-            updates.add(stateTag);
-            state.clearDirty();
-            dirtyQueue.remove(state);
-        }
-        if (!updates.isEmpty()) {
+                stateTag.putUUID("id", state.ID());
+                stateTag.put("content", state.sync(false));
+                updates.add(stateTag);
+                state.clearDirtyAll();
+            }
+            dirtySet.clear();
             syncTag.put("updates", updates);
         }
 
@@ -94,10 +104,8 @@ public class InteractivePanelStateManager {
 
     public void sync(InteractivePanelSyncPacketPayload payload, IPayloadContext context) {
         if (context instanceof ServerPayloadContext) {
-            CCTInteractivePanel.LOGGER.debug("接收到来自客户端的同步包: {}", payload.tag().getAsString());
             sync(payload.tag());
         } else if (context instanceof ClientPayloadContext) {
-            CCTInteractivePanel.LOGGER.debug("接收到来自服务端的同步包: {}", payload.tag().getAsString());
             sync(payload.tag());
 
         }
@@ -117,7 +125,7 @@ public class InteractivePanelStateManager {
                                 CompoundTag contentTag = (CompoundTag) tag;
                                 if (contentTag.hasUUID("id")) {
                                     UUID stateID = contentTag.getUUID("id");
-                                    reverses.remove(interactivePanelStates.remove(stateID));
+                                    states.remove(stateID);
                                 }
                             }
                         }

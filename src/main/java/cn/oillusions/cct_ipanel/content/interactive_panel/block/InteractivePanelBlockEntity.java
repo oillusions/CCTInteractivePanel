@@ -24,6 +24,9 @@ public class InteractivePanelBlockEntity extends BlockEntity {
     private InteractivePanelStructure structure;
     private UUID stateID;
 
+    private boolean isUnloaded = false;
+
+
     public InteractivePanelBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(AllBlockEntities.INTERACTIVE_PANEL_BLOCK_ENTITY.get(), blockPos, blockState);
         resize(false);
@@ -120,8 +123,16 @@ public class InteractivePanelBlockEntity extends BlockEntity {
     }
 
     @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+        isUnloaded = true;
+    }
+
+    @Override
     public void setRemoved() {
-        resize(true);
+        if (!isUnloaded) {
+            resize(true);
+        }
         super.setRemoved();
     }
 

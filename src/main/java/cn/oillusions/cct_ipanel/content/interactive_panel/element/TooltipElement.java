@@ -20,7 +20,8 @@ public class TooltipElement extends Element implements IDynamicLuaObject {
     public static final String[] FUNCTIONS = {
         "getContent", "setContent",
         "getX", "setX",
-        "getY", "setY"
+        "getY", "setY",
+        "close"
     };
 
     public static final MapCodec<TooltipElement> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -37,7 +38,6 @@ public class TooltipElement extends Element implements IDynamicLuaObject {
         this.content = content;
         this.x = x;
         this.y = y;
-        setDirty();
     }
 
     public String getContent() {
@@ -111,7 +111,18 @@ public class TooltipElement extends Element implements IDynamicLuaObject {
                     setY(newY.intValue());
                 }
             }
+            case 6 -> setRemove();
         }
         return MethodResult.of();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof TooltipElement other) {
+            if (!this.content.equals(other.content)) return false;
+            if (this.x != other.x) return false;
+            return this.y == other.y;
+        }
+        return false;
     }
 }

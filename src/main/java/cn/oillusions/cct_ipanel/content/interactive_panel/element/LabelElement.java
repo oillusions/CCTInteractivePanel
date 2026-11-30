@@ -24,7 +24,8 @@ public class LabelElement extends Element implements IDynamicLuaObject {
         "getContent", "setContent",
         "getX", "setX", "getY", "setY",
         "getColor", "setColor",
-        "isShadow", "setShadow"
+        "isShadow", "setShadow",
+        "close"
     };
 
     public static final MapCodec<LabelElement> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -48,7 +49,6 @@ public class LabelElement extends Element implements IDynamicLuaObject {
         this.y = y;
         this.color = color;
         this.shadow = shadow;
-        setDirty();
     }
 
     public String getContent() {
@@ -146,7 +146,7 @@ public class LabelElement extends Element implements IDynamicLuaObject {
             case 7 -> {
                 if (args.count() == 0) throw new LuaException("赋值参数为空");
                 if (args.get(0) instanceof Number newColor) {
-                    setColor(newColor.intValue());
+                    setColor((int) newColor.longValue());
                 }
             }
             case 9 -> {
@@ -155,7 +155,20 @@ public class LabelElement extends Element implements IDynamicLuaObject {
                     setShadow(newState);
                 }
             }
+            case 10 -> setRemove();
         }
         return MethodResult.of();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof LabelElement other) {
+            if (!this.content.equals(other.content)) return false;
+            if (this.x != other.x) return false;
+            if (this.y != other.y) return false;
+            if (this.color != other.color) return false;
+            return this.shadow == other.shadow;
+        }
+        return false;
     }
 }

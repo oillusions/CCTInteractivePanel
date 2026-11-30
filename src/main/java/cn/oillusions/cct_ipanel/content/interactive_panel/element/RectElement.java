@@ -24,7 +24,8 @@ public class RectElement extends Element implements IDynamicLuaObject {
         "getY", "setY",
         "getWidth", "setWidth",
         "getHeight", "setHeight",
-        "getColor", "setColor"
+        "getColor", "setColor",
+        "close"
     };
 
     public static final MapCodec<RectElement> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -48,7 +49,6 @@ public class RectElement extends Element implements IDynamicLuaObject {
         this.width = width;
         this.height = height;
         this.color = color;
-        setDirty();
     }
 
     public int getX() {
@@ -148,7 +148,20 @@ public class RectElement extends Element implements IDynamicLuaObject {
                     setColor((int) newColor.longValue());
                 }
             }
+            case 10 -> setRemove();
         }
         return MethodResult.of();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof RectElement other) {
+            if (this.x != other.x) return false;
+            if (this.y != other.y) return false;
+            if (this.width != other.width) return false;
+            if (this.height != other.height) return false;
+            return this.color == other.color;
+        }
+        return false;
     }
 }
