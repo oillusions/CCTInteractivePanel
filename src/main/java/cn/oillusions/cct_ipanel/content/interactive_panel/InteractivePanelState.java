@@ -7,29 +7,31 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 public class InteractivePanelState {
-    private final long ID;
+    private final UUID ID;
     private final Map<Long, Element> elements = new HashMap<>();
     private long counter = 0;
 
-    public InteractivePanelState(long ID) {
+    public InteractivePanelState(UUID ID) {
         this.ID = ID;
     }
 
     public <E extends Element> long addElement(@NotNull E element) {
         long newID = counter++;
-        if (elements.put(newID, element) != null) {
-            element.setState(this);
+        elements.put(newID, element);
+        if (!elements.containsKey(newID)) {
             counter = newID;
             return -1;
         }
-        InteractivePanelStateManager.getInstance().setDirty(this);
+        element.setState(this);
+        CCTInteractivePanel.getStateManager().setDirty(this);
         return newID;
     }
 
     public void setDirty() {
-        InteractivePanelStateManager.getInstance().setDirty(this);
+        CCTInteractivePanel.getStateManager().setDirty(this);
     }
 
     public void clearDirty() {
@@ -38,10 +40,10 @@ public class InteractivePanelState {
         }
     }
 
-    public Tag sync() {
+    public Tag sync(boolean fullUpdate) {
         ListTag elementTags = new ListTag();
         for (var entry : elements.entrySet()) {
-            if (entry.getValue().isDirty) {
+            if (entry.getValue().isDirty || fullUpdate) {
                 AllCodecs.ELEMENT_CODEC.encodeStart(NbtOps.INSTANCE, entry.getValue())
                     .resultOrPartial(CCTInteractivePanel.LOGGER::warn)
                     .ifPresent(t -> {
@@ -79,7 +81,7 @@ public class InteractivePanelState {
         return new HashMap<>(elements);
     }
 
-    public long ID() {
+    public UUID ID() {
         return ID;
     }
 }

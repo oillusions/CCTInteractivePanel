@@ -1,6 +1,8 @@
 package cn.oillusions.cct_ipanel;
 
+import cn.oillusions.cct_ipanel.content.interactive_panel.ClientInteractivePanelStateManager;
 import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelStateManager;
+import cn.oillusions.cct_ipanel.content.interactive_panel.ServerInteractivePanelStateManager;
 import com.mojang.logging.LogUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -19,6 +21,24 @@ public class CCTInteractivePanel {
     public static final String ID = "cct_ipanel";
     public static final Component NAME = Component.translatable(ID + ".name");
     public static final Logger LOGGER = LogUtils.getLogger();
+
+    private static ServerInteractivePanelStateManager serverManager;
+    private static ClientInteractivePanelStateManager clientManager;
+
+    @NotNull
+    public static InteractivePanelStateManager getStateManager() {
+        if (EffectiveSide.get().isServer()) {
+            if (serverManager == null) {
+                serverManager = new ServerInteractivePanelStateManager();
+            }
+            return serverManager;
+        } else {
+            if (clientManager == null) {
+                clientManager = new ClientInteractivePanelStateManager();
+            }
+            return clientManager;
+        }
+    }
 
     @NotNull
     public static ResourceLocation modLoc(@NotNull String path) {

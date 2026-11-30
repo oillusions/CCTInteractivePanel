@@ -16,7 +16,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
 public class LabelElement extends Element {
-    protected final Minecraft mc;
     protected String content;
     protected int x;
     protected int y;
@@ -39,13 +38,12 @@ public class LabelElement extends Element {
         int color,
         boolean shadow
     ) {
-        this.mc = Minecraft.getInstance();
         this.content = content;
         this.x = x;
         this.y = y;
         this.color = color;
         this.shadow = shadow;
-        this.isDirty = true;
+        setDirty();
     }
 
     public String getContent() {
@@ -70,41 +68,43 @@ public class LabelElement extends Element {
 
 
     public void setContent(@NotNull String newContent) {
-        this.content = content;
+        this.content = newContent;
+        setDirty();
     }
 
     public void setX(int newX) {
         this.x = newX;
+        setDirty();
     }
 
     public void setY(int newY) {
         this.y = newY;
+        setDirty();
     }
 
     public void setColor(int newColor) {
         this.color = newColor;
+        setDirty();
     }
 
     public void enableShadow() {
         this.shadow = true;
+        setDirty();
     }
 
     public void disableShadow() {
         this.shadow = false;
+        setDirty();
     }
 
     public void setShadow(boolean newState) {
         this.shadow = newState;
+        setDirty();
     }
 
     @Override
     public void render(@NonNull InteractivePanelGraphics graphics) {
-        graphics.drawString(mc.font, Component.literal(content), x, y, color, shadow);
-    }
-
-    @Override
-    public boolean isDirty() {
-        return false;
+        graphics.drawString(Minecraft.getInstance().font, Component.literal(content), x, y, color, shadow);
     }
 
     @Override

@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 
 public class TextureElement extends Element {
-    protected final Minecraft mc;
     protected ResourceLocation key;
     protected int x;
     protected int y;
@@ -41,7 +40,6 @@ public class TextureElement extends Element {
         float u,
         float v
     ) {
-        this.mc = Minecraft.getInstance();
         this.key = key;
         this.x = x;
         this.y = y;
@@ -49,6 +47,7 @@ public class TextureElement extends Element {
         this.height = height;
         this.u = u;
         this.v = v;
+        setDirty();
     }
 
     public TextureElement(
@@ -86,23 +85,40 @@ public class TextureElement extends Element {
 
     public float getV() { return v; }
 
-    public void setKey(ResourceLocation newKey) { this.key = newKey; }
+    public void setKey(ResourceLocation newKey) {
+        this.key = newKey;
+        setDirty();
+    }
 
     public void setX(int newX) {
         this.x = newX;
+        setDirty();
     }
 
     public void setY(int newY) {
         this.y = newY;
+        setDirty();
     }
 
-    public void setWidth(int newWidth) { this.width = newWidth; }
+    public void setWidth(int newWidth) {
+        this.width = newWidth;
+        setDirty();
+    }
 
-    public void setHeight(int newHeight) { this.height = newHeight; }
+    public void setHeight(int newHeight) {
+        this.height = newHeight;
+        setDirty();
+    }
 
-    public void setU(float newU) { this.u = newU; }
+    public void setU(float newU) {
+        this.u = newU;
+        setDirty();
+    }
 
-    public void setV(float newV) { this.v = newV; }
+    public void setV(float newV) {
+        this.v = newV;
+        setDirty();
+    }
 
     @Override
     public void render(@NotNull InteractivePanelGraphics graphics) {

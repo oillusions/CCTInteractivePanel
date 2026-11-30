@@ -16,6 +16,7 @@ public class InteractivePanelBlock
     extends Block
     implements EntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
+
     public InteractivePanelBlock(Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition().any()

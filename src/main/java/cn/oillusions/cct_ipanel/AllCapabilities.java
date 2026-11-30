@@ -12,7 +12,7 @@ public class AllCapabilities {
         event.registerBlockEntity(
             PeripheralCapability.get(),
             AllBlockEntities.INTERACTIVE_PANEL_BLOCK_ENTITY.get(),
-            (be, d) -> be.setupPeripheral()
+            (be, d) -> be.newPeripheral()
         );
     }
 }

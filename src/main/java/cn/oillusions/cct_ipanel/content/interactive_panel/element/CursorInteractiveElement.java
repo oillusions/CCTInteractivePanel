@@ -11,7 +11,6 @@ import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.NotNull;
 
 public class CursorInteractiveElement extends Element {
-    protected final Minecraft mc;
     protected int x;
     protected int y;
     protected int width;
@@ -45,7 +44,6 @@ public class CursorInteractiveElement extends Element {
         int width, int height,
         int cursorX, int cursorY
     ) {
-        this.mc = Minecraft.getInstance();
         this.x = x;
         this.y = y;
         this.width = width;

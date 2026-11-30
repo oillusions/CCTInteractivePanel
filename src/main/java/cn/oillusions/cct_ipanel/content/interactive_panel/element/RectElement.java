@@ -11,7 +11,6 @@ import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.NotNull;
 
 public class RectElement extends Element {
-    protected final Minecraft mc;
     protected int x;
     protected int y;
     protected int width;
@@ -34,12 +33,12 @@ public class RectElement extends Element {
         int height,
         int color
     ) {
-        this.mc = Minecraft.getInstance();
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
         this.color = color;
+        setDirty();
     }
 
     public int getX() {
@@ -58,18 +57,27 @@ public class RectElement extends Element {
 
     public void setX(int newX) {
         this.x = newX;
+        setDirty();
     }
 
     public void setY(int newY) {
         this.y = newY;
+        setDirty();
     }
 
-    public void setWidth(int newWidth) { this.width = newWidth; }
+    public void setWidth(int newWidth) {
+        this.width = newWidth;
+        setDirty();
+    }
 
-    public void setHeight(int newHeight) { this.height = newHeight; }
+    public void setHeight(int newHeight) {
+        this.height = newHeight;
+        setDirty();
+    }
 
     public void setColor(int newColor) {
         this.color = newColor;
+        setDirty();
     }
 
     @Override

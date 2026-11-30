@@ -10,6 +10,6 @@ public class ServerEvents {
 
     @SubscribeEvent
     public static void onTickEvent(ServerTickEvent.Pre event) {
-        InteractivePanelStateManager.getInstance().sync();
+        CCTInteractivePanel.getStateManager().sync();
     }
 }

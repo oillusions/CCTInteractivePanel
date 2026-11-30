@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 
 public class TooltipElement extends Element {
-    protected final Minecraft mc;
     protected String content;
     protected int x;
     protected int y;
@@ -22,16 +21,16 @@ public class TooltipElement extends Element {
         Codec.INT.fieldOf("x").forGetter(TooltipElement::getX),
         Codec.INT.fieldOf("y").forGetter(TooltipElement::getY)
     ).apply(i, TooltipElement::new));
-    public static final ElementType<TooltipElement> TYPE = new ElementType<>(CCTInteractivePanel.modLoc("label"), CODEC);
+    public static final ElementType<TooltipElement> TYPE = new ElementType<>(CCTInteractivePanel.modLoc("tooltip"), CODEC);
 
     public TooltipElement(
         @NotNull String content,
         int x, int y
     ) {
-        this.mc = Minecraft.getInstance();
         this.content = content;
         this.x = x;
         this.y = y;
+        setDirty();
     }
 
     public String getContent() {
@@ -47,20 +46,23 @@ public class TooltipElement extends Element {
     }
 
     public void setContent(@NotNull String newContent) {
-        this.content = content;
+        this.content = newContent;
+        setDirty();
     }
 
     public void setX(int newX) {
         this.x = newX;
+        setDirty();
     }
 
     public void setY(int newY) {
         this.y = newY;
+        setDirty();
     }
 
     @Override
     public void render(@NotNull InteractivePanelGraphics graphics) {
-        graphics.renderTooltip(mc.font, Component.literal(content), x, y);
+        graphics.renderTooltip(Minecraft.getInstance().font, Component.literal(content), x, y);
     }
 
     @Override

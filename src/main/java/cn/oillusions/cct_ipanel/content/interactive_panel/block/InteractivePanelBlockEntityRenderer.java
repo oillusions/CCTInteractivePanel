@@ -78,9 +78,9 @@ public class InteractivePanelBlockEntityRenderer implements BlockEntityRenderer<
         vc.addVertex(pose, 0.5f, 0.5f, 0).setUv(1, 1);
         vc.addVertex(pose, -0.5f, 0.5f, 0).setUv(0, 1);
 
-//        if (multiBufferSource instanceof MultiBufferSource.BufferSource bs) {
-//            bs.endBatch(DYNAMIC_TEXTURE);
-//        }
+        if (multiBufferSource instanceof MultiBufferSource.BufferSource bs) {
+            bs.endBatch(DYNAMIC_TEXTURE);
+        }
 
         poseStack.popPose();
     }
@@ -91,9 +91,11 @@ public class InteractivePanelBlockEntityRenderer implements BlockEntityRenderer<
         var oldLineWidth = RenderSystem.getShaderLineWidth();
         var target = getTarget();
 
+        var uv = be.LogicalUV();
+
         RenderSystem.setProjectionMatrix(new Matrix4f().ortho(
-            RENDER_RESOLUTION * be.indexX(), RENDER_RESOLUTION + RENDER_RESOLUTION * be.indexX(),
-            RENDER_RESOLUTION + RENDER_RESOLUTION * be.indexY(), RENDER_RESOLUTION * be.indexY(),
+            RENDER_RESOLUTION * uv.x, RENDER_RESOLUTION + RENDER_RESOLUTION * uv.x,
+            RENDER_RESOLUTION + RENDER_RESOLUTION * uv.y, RENDER_RESOLUTION * uv.y,
             -100000, 100000), VertexSorting.ORTHOGRAPHIC_Z
         );
         RenderSystem.getModelViewStack().pushMatrix();
@@ -105,8 +107,11 @@ public class InteractivePanelBlockEntityRenderer implements BlockEntityRenderer<
         target.clear(Minecraft.ON_OSX);
         target.bindWrite(true);
 
-        iPanelRenderer.render(graphics, getTarget(), be.interactivePanelState(), 0, 0);
-
+        InteractivePanelState state = be.interactivePanelState();
+        if (state != null) {
+            iPanelRenderer.render(graphics, getTarget(), state, 0, 0);
+            graphics.flush();
+        }
 
         target.unbindWrite();
         mc.getMainRenderTarget().bindWrite(true);

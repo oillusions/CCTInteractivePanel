@@ -5,6 +5,7 @@ import org.jetbrains.annotations.NotNull;
 public abstract class Element {
     protected InteractivePanelState state;
     protected boolean isDirty = true;
+    protected boolean isRemove = false;
 
     public abstract void render(@NotNull InteractivePanelGraphics graphics);
 
@@ -14,6 +15,14 @@ public abstract class Element {
 
     public boolean isDirty() {
         return isDirty;
+    }
+
+    public boolean isRemove() {
+        return isRemove;
+    }
+
+    public void setRemove() {
+        isRemove = true;
     }
 
     public void setDirty() {

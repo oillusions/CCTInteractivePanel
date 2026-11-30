@@ -2,53 +2,184 @@ package cn.oillusions.cct_ipanel.content.interactive_panel.block;
 
 import cn.oillusions.cct_ipanel.AllBlockEntities;
 import cn.oillusions.cct_ipanel.CCTInteractivePanel;
-import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelPeripheral;
-import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelState;
-import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelStateManager;
+import cn.oillusions.cct_ipanel.content.interactive_panel.*;
+import cn.oillusions.cct_ipanel.util.Utils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.*;
 
 public class InteractivePanelBlockEntity extends BlockEntity {
-    private int indexX;
-    private int indexY;
-    private InteractivePanelPeripheral peripheral;
+    private InteractivePanelStructure structure;
+    private UUID stateID;
 
     public InteractivePanelBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(AllBlockEntities.INTERACTIVE_PANEL_BLOCK_ENTITY.get(), blockPos, blockState);
-        indexX = 0;
-        indexY = 0;
+        resize(new InteractivePanelStructure(null, null), false);
+    }
+
+    @NotNull
+    public static List<InteractivePanelBlockEntity> discover(@NotNull InteractivePanelBlockEntity be) {
+        List<InteractivePanelBlockEntity> origins = new ArrayList<>();
+
+        Queue<InteractivePanelBlockEntity> queue = new ArrayDeque<>();
+        queue.add(be);
+
+        while ((be = queue.poll()) != null) {
+            var level = be.level;
+            if (level == null) continue;
+            if (origins.contains(be)) continue;
+            origins.add(be);
+
+            BlockPos blockPos = be.getBlockPos();
+            BlockState blockState = be.getBlockState();
+            Direction facing = blockState.getValue(InteractivePanelBlock.FACING);
+
+            BlockPos leftBlockPos = blockPos.offset(Utils.leftVec3i(facing));
+            BlockPos rightBlockPos = blockPos.offset(Utils.rightVec3i(facing));
+            BlockPos upBlockPos = blockPos.offset(Utils.upVec3i(facing));
+            BlockPos downBlockPos = blockPos.offset(Utils.downVec3i(facing));
+            if (level.getBlockEntity(leftBlockPos) instanceof InteractivePanelBlockEntity nBe) {
+                if (!origins.contains(nBe)) {
+                    queue.add(nBe);
+                }
+            }
+            if (level.getBlockEntity(rightBlockPos) instanceof InteractivePanelBlockEntity nBe) {
+                if (!origins.contains(nBe)) {
+                    queue.add(nBe);
+                }
+            }
+            if (level.getBlockEntity(upBlockPos) instanceof InteractivePanelBlockEntity nBe) {
+                if (!origins.contains(nBe)) {
+                    queue.add(nBe);
+                }
+            }
+            if (level.getBlockEntity(downBlockPos) instanceof InteractivePanelBlockEntity nBe) {
+                if (!origins.contains(nBe)) {
+                    queue.add(nBe);
+                }
+            }
+        }
+        return origins;
+    }
+
+    public void resize(@NotNull InteractivePanelStructure target, boolean isRemove) {
+        if (level == null) return;
+
+        Queue<InteractivePanelBlockEntity> members = new ArrayDeque<>(discover(this));
+
+        if (isRemove) { members.remove(this); }
+
+        Direction facing = getBlockState().getValue(InteractivePanelBlock.FACING);
+
+        AreaPos origin = null;
+        for (var member : members) {
+            AreaPos uv = Utils.uv(member.getBlockPos(), facing);
+            origin = origin == null ? uv : origin.min(uv);
+        }
+
+        UUID ID = null;
+        for (var member : members) {
+            if (member.stateID != null) {
+                ID = member.stateID;
+                break;
+            }
+        }
+        if (ID == null) {
+            if (CCTInteractivePanel.getStateManager() instanceof ServerInteractivePanelStateManager manager) {
+                var state = manager.allocState();
+                if (state == null) return;
+                ID = state.ID();
+            }
+        }
+
+        var structure = new InteractivePanelStructure(origin, ID);
+        if (level instanceof ServerLevel serverLevel) {
+            for (var member : members) {
+                member.structure = structure;
+                member.stateID = structure.stateID;
+                serverLevel.sendBlockUpdated(member.getBlockPos(), member.getBlockState(), member.getBlockState(), Block.UPDATE_CLIENTS);
+            }
+        } else {
+            for (var member : members) {
+                member.structure = structure;
+                member.stateID = structure.stateID;
+            }
+        }
     }
 
     @Override
     public void setRemoved() {
-        if (peripheral != null) {
-            InteractivePanelStateManager.getInstance().remove(peripheral.state());
-        }
+        resize(new InteractivePanelStructure(null, stateID), true);
         super.setRemoved();
     }
 
-    public int indexX() {
-        return indexX;
-    }
-    public int indexY() {
-        return indexY;
-    }
-
-    public InteractivePanelPeripheral setupPeripheral() {
-        if (peripheral == null) {
-            InteractivePanelState state = InteractivePanelStateManager.getInstance().allocState();
-            if (state == null) {
-                CCTInteractivePanel.LOGGER.error("分配交互面板状态异常");
-                throw new NullPointerException("分配交互面板状态异常");
-            }
-            peripheral = new InteractivePanelPeripheral(state);
+    @Override
+    @NotNull
+    public CompoundTag getUpdateTag(@NotNull HolderLookup.Provider provider) {
+        CompoundTag tag = new CompoundTag();
+        if (structure != null) {
+            tag.putUUID("id", stateID);
         }
-        return peripheral;
+
+        return tag;
     }
 
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    protected void loadAdditional(
+        @NotNull CompoundTag tag,
+        @NotNull HolderLookup.Provider provider
+    ) {
+        super.loadAdditional(tag, provider);
+        if (tag.hasUUID("id")) {
+            stateID = tag.getUUID("id");
+        }
+    }
+
+    @Nullable
+    public InteractivePanelStructure getStructure() {
+        if (structure == null) {
+            resize(new InteractivePanelStructure(null, stateID), false);
+        }
+        return structure;
+    }
+
+    @NotNull
+    public AreaPos LogicalUV() {
+        BlockPos blockPos = getBlockPos();
+        BlockState blockState = getBlockState();
+        Direction facing = blockState.getValue(InteractivePanelBlock.FACING);
+        AreaPos uv = Utils.uv(blockPos, facing);
+
+        var structure = getStructure();
+        if (structure == null) return uv;
+        return uv.sub(structure.origin).abs();
+    }
+
+    @Nullable
+    public InteractivePanelPeripheral newPeripheral() {
+        return new InteractivePanelPeripheral(this);
+    }
+
+    @Nullable
     public InteractivePanelState interactivePanelState() {
-        return setupPeripheral().state();
+        getStructure();
+        return CCTInteractivePanel.getStateManager().getState(stateID);
     }
-
 }

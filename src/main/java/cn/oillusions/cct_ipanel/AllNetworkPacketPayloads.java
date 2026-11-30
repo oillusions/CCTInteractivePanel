@@ -21,8 +21,8 @@ public class AllNetworkPacketPayloads {
             InteractivePanelSyncPacketPayload.TYPE,
             InteractivePanelSyncPacketPayload.CODEC,
             new DirectionalPayloadHandler<>(
-                InteractivePanelStateManager.getInstance()::sync,
-                InteractivePanelStateManager.getInstance()::sync
+                CCTInteractivePanel.getStateManager()::sync,
+                CCTInteractivePanel.getStateManager()::sync
             )
         );
     }
