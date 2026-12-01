@@ -1,19 +1,21 @@
 package cn.oillusions.cct_ipanel.foundation;
 
+import dan200.computercraft.api.lua.LuaFunction;
+
 import java.util.UUID;
 
-public class InteractivePanelStructure {
-    public AreaPos origin;
-    public AreaPos size;
-    public UUID stateID;
+public record InteractivePanelStructure(
+    AreaPos origin,
+    AreaPos end,
+    UUID stateID
+) {
+    @LuaFunction
+    public int width() {
+        return end.x - origin.x;
+    }
 
-    public InteractivePanelStructure(
-        AreaPos origin,
-        AreaPos size,
-        UUID stateID
-    ) {
-        this.origin = origin;
-        this.size = size;
-        this.stateID = stateID;
+    @LuaFunction
+    public int height() {
+        return end.y - origin.y;
     }
 }

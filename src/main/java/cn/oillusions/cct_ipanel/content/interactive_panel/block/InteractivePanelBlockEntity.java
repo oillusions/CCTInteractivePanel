@@ -88,11 +88,11 @@ public class InteractivePanelBlockEntity extends BlockEntity {
         Direction facing = getBlockState().getValue(InteractivePanelBlock.FACING);
 
         AreaPos origin = null;
-        AreaPos size = null;
+        AreaPos end = null;
         for (var member : members) {
             AreaPos uv = Utils.uv(member.getBlockPos(), facing);
             origin = origin == null ? uv : origin.min(uv);
-            size = size == null ? uv : origin.max(uv);
+            end = end == null ? uv : origin.max(uv);
         }
 
         UUID ID = null;
@@ -110,17 +110,17 @@ public class InteractivePanelBlockEntity extends BlockEntity {
             }
         }
 
-        var structure = new InteractivePanelStructure(origin, size, ID);
+        var structure = new InteractivePanelStructure(origin, end, ID);
         if (level instanceof ServerLevel serverLevel) {
             for (var member : members) {
                 member.structure = structure;
-                member.stateID = structure.stateID;
+                member.stateID = structure.stateID();
                 serverLevel.sendBlockUpdated(member.getBlockPos(), member.getBlockState(), member.getBlockState(), Block.UPDATE_CLIENTS);
             }
         } else {
             for (var member : members) {
                 member.structure = structure;
-                member.stateID = structure.stateID;
+                member.stateID = structure.stateID();
             }
         }
     }
@@ -183,7 +183,7 @@ public class InteractivePanelBlockEntity extends BlockEntity {
 
         var structure = getStructure();
         if (structure == null) return uv;
-        return uv.sub(structure.origin).abs();
+        return uv.sub(structure.origin()).abs();
     }
 
     @Nullable

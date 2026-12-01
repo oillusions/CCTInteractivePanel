@@ -7,6 +7,7 @@ import cn.oillusions.cct_ipanel.content.interactive_panel.element.LabelElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.RectElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.TextureElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.TooltipElement;
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelStructure;
 import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.peripheral.IPeripheral;
 import org.jetbrains.annotations.NotNull;
@@ -95,6 +96,11 @@ public class InteractivePanelPeripheral implements IPeripheral {
     }
 
     @LuaFunction(mainThread = true)
+    InteractivePanelStructure getStructure() {
+        return be.getStructure();
+    }
+
+    @LuaFunction(mainThread = true)
     public void sync() {}
 
     @LuaFunction
@@ -110,8 +116,6 @@ public class InteractivePanelPeripheral implements IPeripheral {
     public String getType() {
         return "ipanel";
     }
-
-
 
     @Override
     public boolean equals(@Nullable IPeripheral other) {
