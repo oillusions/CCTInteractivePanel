@@ -1,17 +1,13 @@
 package cn.oillusions.cct_ipanel.content.interactive_panel.element;
 
 import cn.oillusions.cct_ipanel.CCTInteractivePanel;
-import cn.oillusions.cct_ipanel.content.interactive_panel.Element;
-import cn.oillusions.cct_ipanel.content.interactive_panel.ElementType;
-import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelGraphics;
+import cn.oillusions.cct_ipanel.foundation.element.Element;
+import cn.oillusions.cct_ipanel.foundation.element.ElementType;
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelGraphics;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dan200.computercraft.api.lua.IArguments;
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.lua.MethodResult;
-import net.minecraft.client.Minecraft;
+import dan200.computercraft.api.lua.*;
 import org.jetbrains.annotations.NotNull;
 
 public class CursorInteractiveElement extends Element {
@@ -36,25 +32,36 @@ public class CursorInteractiveElement extends Element {
     ).apply(i, CursorInteractiveElement::new));
     public static final ElementType<CursorInteractiveElement> TYPE = new ElementType<>(CCTInteractivePanel.modLoc("cursor"), CODEC);
 
+    public CursorInteractiveElement() {
+        this(
+            0, 0,
+            10, 10,
+            0, 0,
+            false, false,
+            false, 0
+        );
+    }
+
     public CursorInteractiveElement(
         int x, int y,
-        int width, int height
+        int width, int height,
+        int cursorX, int cursorY
     ) {
         this(
             x, y,
             width, height,
-            0, 0
+            cursorX, cursorY,
+            false, false,
+            false, 0
         );
     }
 
-    protected CursorInteractiveElement(
+    public CursorInteractiveElement(
         int x, int y,
         int width, int height,
         int cursorX, int cursorY,
-        boolean leftPressed,
-        boolean rightPressed,
-        boolean middlePressed,
-        int wheelValue
+        boolean leftPressed, boolean rightPressed,
+        boolean middlePressed, int wheelValue
     ) {
         this.x = x;
         this.y = y;
@@ -66,20 +73,6 @@ public class CursorInteractiveElement extends Element {
         this.isRightPressed = rightPressed;
         this.isMiddlePressed = middlePressed;
         this.wheelValue = wheelValue;
-    }
-
-    protected CursorInteractiveElement(
-        int x, int y,
-        int width, int height,
-        int cursorX, int cursorY
-    ) {
-        this(
-            x, y,
-            width, height,
-            cursorX, cursorY,
-            false, false, false,
-            0
-        );
     }
 
     public int getX() {
@@ -104,9 +97,27 @@ public class CursorInteractiveElement extends Element {
         this.y = newY;
     }
 
+    @LuaFunction
+    public CursorInteractiveElement setPos(int newX, int newY) {
+        this.x = newX;
+        this.y = newY;
+        setDirty();
+
+        return this;
+    }
+
     public void setWidth(int newWidth) { this.width = newWidth; }
 
     public void setHeight(int newHeight) { this.height = newHeight; }
+
+    @LuaFunction
+    public CursorInteractiveElement setSize(int newWidth, int newHeight) {
+        this.width = newWidth;
+        this.height = newHeight;
+        setDirty();
+
+        return this;
+    }
 
     public void setCursorX(int newCursorX) { this.cursorX = newCursorX; }
 
@@ -119,20 +130,5 @@ public class CursorInteractiveElement extends Element {
     @Override
     public ElementType<?> getType() {
         return TYPE;
-    }
-
-    @Override
-    public String @NotNull [] getMethodNames() {
-        return new String[0];
-    }
-
-    @Override
-    @NotNull
-    public MethodResult callMethod(
-        @NotNull ILuaContext iLuaContext,
-        int i,
-        @NotNull IArguments iArguments
-    ) throws LuaException {
-        return MethodResult.of();
     }
 }

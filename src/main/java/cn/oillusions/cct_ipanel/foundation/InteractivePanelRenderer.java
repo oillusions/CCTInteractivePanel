@@ -1,5 +1,6 @@
-package cn.oillusions.cct_ipanel.content.interactive_panel;
+package cn.oillusions.cct_ipanel.foundation;
 
+import cn.oillusions.cct_ipanel.foundation.element.Element;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;

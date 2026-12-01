@@ -1,4 +1,4 @@
-package cn.oillusions.cct_ipanel.content.interactive_panel;
+package cn.oillusions.cct_ipanel.foundation.network;
 
 public class ClientInteractivePanelStateManager extends InteractivePanelStateManager {
 }

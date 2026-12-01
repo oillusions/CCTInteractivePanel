@@ -2,7 +2,9 @@ package cn.oillusions.cct_ipanel.content.interactive_panel.block;
 
 import cn.oillusions.cct_ipanel.AllBlockEntities;
 import cn.oillusions.cct_ipanel.CCTInteractivePanel;
-import cn.oillusions.cct_ipanel.content.interactive_panel.*;
+import cn.oillusions.cct_ipanel.foundation.*;
+import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelPeripheral;
+import cn.oillusions.cct_ipanel.foundation.network.ServerInteractivePanelStateManager;
 import cn.oillusions.cct_ipanel.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,7 +31,6 @@ public class InteractivePanelBlockEntity extends BlockEntity {
 
     public InteractivePanelBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(AllBlockEntities.INTERACTIVE_PANEL_BLOCK_ENTITY.get(), blockPos, blockState);
-        resize(false);
     }
 
     @NotNull
@@ -100,7 +101,7 @@ public class InteractivePanelBlockEntity extends BlockEntity {
             }
         }
         if (ID == null) {
-            if (CCTInteractivePanel.getStateManager() instanceof ServerInteractivePanelStateManager manager) {
+            if (CCTInteractivePanel.getStateManager(level) instanceof ServerInteractivePanelStateManager manager) {
                 var state = manager.allocState();
                 if (state == null) return;
                 ID = state.ID();
@@ -140,7 +141,7 @@ public class InteractivePanelBlockEntity extends BlockEntity {
     @NotNull
     public CompoundTag getUpdateTag(@NotNull HolderLookup.Provider provider) {
         CompoundTag tag = new CompoundTag();
-        if (structure != null) {
+        if (stateID != null) {
             tag.putUUID("id", stateID);
         }
 

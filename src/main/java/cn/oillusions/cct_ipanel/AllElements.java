@@ -1,6 +1,6 @@
 package cn.oillusions.cct_ipanel;
 
-import cn.oillusions.cct_ipanel.content.interactive_panel.ElementType;
+import cn.oillusions.cct_ipanel.foundation.element.ElementType;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.LabelElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.RectElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.TextureElement;

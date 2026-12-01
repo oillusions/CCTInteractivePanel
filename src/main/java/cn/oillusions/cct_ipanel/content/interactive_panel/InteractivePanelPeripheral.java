@@ -1,12 +1,12 @@
 package cn.oillusions.cct_ipanel.content.interactive_panel;
 
 import cn.oillusions.cct_ipanel.CCTInteractivePanel;
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelState;
 import cn.oillusions.cct_ipanel.content.interactive_panel.block.InteractivePanelBlockEntity;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.LabelElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.RectElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.TextureElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.TooltipElement;
-import dan200.computercraft.api.lua.IDynamicLuaObject;
 import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.peripheral.IPeripheral;
 import org.jetbrains.annotations.NotNull;
@@ -28,49 +28,43 @@ public class InteractivePanelPeripheral implements IPeripheral {
         return state;
     }
 
-    @LuaFunction(mainThread = true)
-    public IDynamicLuaObject addLabel(String content, int x, int y, int color, boolean shadow) {
+    @LuaFunction
+    public LabelElement createLabel(String ID) {
         var state = state();
         if (state != null) {
-            return state.addElement(new LabelElement(content, x, y, color, shadow));
+            return state.addElement(ID, new LabelElement());
         }
         return null;
     }
 
-    @LuaFunction(mainThread = true)
-    public IDynamicLuaObject addTooltip(String content, int x, int y) {
+    @LuaFunction
+    public TooltipElement createTooltip(String ID) {
         var state = state();
         if (state != null) {
-            return state.addElement(new TooltipElement(content, x, y));
+            return state.addElement(ID, new TooltipElement());
         }
         return null;
     }
 
-    @LuaFunction(mainThread = true)
-    public IDynamicLuaObject addRect(int x, int y, int width, int height, int color) {
+    @LuaFunction
+    public RectElement createRect(String ID) {
         var state = state();
         if (state != null) {
-            return state.addElement(new RectElement(x, y, width, height, color));
+            return state.addElement(ID, new RectElement());
         }
         return null;
     }
 
-    @LuaFunction(mainThread = true)
-    public IDynamicLuaObject addTexture(
-        String key,
-        int x, int y,
-        double u, double v,
-        int width, int height,
-        int texWidth, int texHeight
-    ) {
+    @LuaFunction
+    public TextureElement createTexture(String ID) {
         var state = state();
         if (state != null) {
-            return state.addElement(new TextureElement(key, x, y, (float) u, (float) v, width, height, texWidth, texHeight));
+            return state.addElement(ID, new TextureElement());
         }
         return null;
     }
 
-    @LuaFunction(mainThread = true)
+    @LuaFunction
     public void enableImmediate() {
         var state = state();
         if (state != null) {
@@ -78,7 +72,7 @@ public class InteractivePanelPeripheral implements IPeripheral {
         }
     }
 
-    @LuaFunction(mainThread = true)
+    @LuaFunction
     public void disableImmediate() {
         var state = state();
         if (state != null) {
@@ -86,7 +80,7 @@ public class InteractivePanelPeripheral implements IPeripheral {
         }
     }
 
-    @LuaFunction(mainThread = true)
+    @LuaFunction
     public boolean isImmediate() {
         var state = state();
         if (state != null) {
@@ -94,15 +88,6 @@ public class InteractivePanelPeripheral implements IPeripheral {
         }
         return false;
     }
-
-    @LuaFunction(mainThread = true)
-    public void flush() {
-        var state = state();
-        if (state != null) {
-            state.flush();
-        }
-    }
-
 
     @Override
     @NotNull

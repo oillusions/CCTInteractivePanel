@@ -1,7 +1,7 @@
 package cn.oillusions.cct_ipanel;
 
-import cn.oillusions.cct_ipanel.content.interactive_panel.Element;
-import cn.oillusions.cct_ipanel.content.interactive_panel.ElementType;
+import cn.oillusions.cct_ipanel.foundation.element.Element;
+import cn.oillusions.cct_ipanel.foundation.element.ElementType;
 import com.mojang.serialization.Codec;
 
 public class AllCodecs {

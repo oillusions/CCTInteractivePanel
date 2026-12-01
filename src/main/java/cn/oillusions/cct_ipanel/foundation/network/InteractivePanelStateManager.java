@@ -1,6 +1,7 @@
-package cn.oillusions.cct_ipanel.content.interactive_panel;
+package cn.oillusions.cct_ipanel.foundation.network;
 
 import cn.oillusions.cct_ipanel.CCTInteractivePanel;
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelState;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;

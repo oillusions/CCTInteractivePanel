@@ -1,4 +1,4 @@
-package cn.oillusions.cct_ipanel.content.interactive_panel;
+package cn.oillusions.cct_ipanel.foundation.element;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.resources.ResourceLocation;

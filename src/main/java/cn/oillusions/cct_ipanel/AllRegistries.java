@@ -1,6 +1,6 @@
 package cn.oillusions.cct_ipanel;
 
-import cn.oillusions.cct_ipanel.content.interactive_panel.ElementType;
+import cn.oillusions.cct_ipanel.foundation.element.ElementType;
 import net.minecraft.core.Registry;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

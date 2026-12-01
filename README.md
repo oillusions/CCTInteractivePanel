@@ -5,10 +5,10 @@
 
 ---
 
-|        类型        |                            格式以及类型                             |
-|:------------------:|:-------------------------------------------------------------------:|
-|      `Color`       |       AARRGGBB四通道八位深度格式整数, 例如`0xFF000000`[纯黑]        |
-| `Key` | `"<namespace>:<path>"`格式字符串, 例如`"minecraft:apple"`[苹果物品] |
+|  类型   |                            格式以及类型                             |
+|:-------:|:-------------------------------------------------------------------:|
+| `Color` |       AARRGGBB四通道八位深度格式整数, 例如`0xFF000000`[纯黑]        |
+|  `Key`  | `"<namespace>:<path>"`格式字符串, 例如`"minecraft:apple"`[苹果物品] |
 
 ## 外设接口:
 ```lua
@@ -20,88 +20,104 @@
     void enableImmediate()
     void disableImmediate()
     boolean isImmediate()
-    void flush()
 ```
+|       接口名       |                                                        作用                                                        |      返回值      |
+|:------------------:|:------------------------------------------------------------------------------------------------------------------:|:----------------:|
+|     `addLabel`     |                                                 创建标签[文本]元素                                                 |  `LabelElement`  |
+|     `addRect`      |                                                 创建矩形[填充]元素                                                 |  `RectElement`   |
+|  `createTexture`   | 创建纹理[图片]元素, key必须为资源包可寻址或纹理管理器注册的纹理[图片]资源, 例如`"minecraft:textures/gui/book.png"` | `TextureElement` |
+|  `createTooltip`   |                                                   创建提示框元素                                                   | `TooltipElement` |
+| `enableImmediate`  |                                                    启用???模式                                                     |      `void`      |
+| `disableImmediate` |                                                    关闭???模式                                                     |      `void`      |
+|   `isImmediate`    |                                                查询是否启用???模式                                                 |    `boolean`     |
+|      `flush`       |                                                        刷新                                                        |      `void`      |
 
-|       接口名       |                                                作用                                                |      返回值      |
-|:------------------:|:--------------------------------------------------------------------------------------------------:|:----------------:|
-|     `addLabel`     |                                         创建标签[文本]元素                                         |  `LabelElement`  |
-|     `addRect`      |                                         创建矩形[填充]元素                                         |  `RectElement`   |
-|    `addTexture`    | 创建纹理[图片]元素, key必须为资源包可寻址的图片资源, <br/> 例如`"minecraft:textures/gui/book.png"` | `TextureElement` |
-|    `addTooltip`    |                                           创建提示框元素                                           | `TooltipElement` |
-| `enableImmediate`  |                                            启用立即模式                                            |      `void`      |
-| `disableImmediate` |                                            关闭立即模式                                            |      `void`      |
-|   `isImmediate`    |                                        查询是否启用立即模式                                        |    `boolean`     |
-|      `flush`       |                                                刷新                                                |      `void`      |
 
-
-### 保留模式
+### ???
 交互面板默认模式，`flush`方法被禁用, 元素除主动调用`close`方法外持续存在与面板中
 
-### 立即模式
-交互面板主动启用模式, 调用`flush`方法时清空元素计数器, 在添加新元素时比对已存在的元素队列中同ID元素状态,
+### ???
+调用`enableImmediate`后启用, 在添加新元素时比对已存在的元素队列中同ID元素状态,
 假设状态相同则返回已有元素, 否则替换为新元素
+
+## Element:
+```lua
+    String getID()
+    boolean isDirty()
+    boolean isRemove()
+    void close()
+```
+|   接口名   |        作用        |  返回值   |
+|:----------:|:------------------:|:---------:|
+|  `getID`   |     获取元素ID     | `String`  |
+| `isDirty`  |  获取元素是否为脏  | `boolean` |
+| `isRemove` | 获取元素是否已销毁 | `boolean` |
+|  `close`   |      销毁元素      |  `void`   |
 
 ## LabelElement:
 ```lua
     String getContent()
-    void setContent(String newContent)
     int getX()
-    void setX(int newX)
     int getY()
-    void setY(int newY)
-    int getColor()
-    void setColor(Color newColor)
+    Color getColor()
     boolean isShadow()
-    void setShadow(boolean newState)
-    void close()
-```
-
-## RectElement:
-```lua
-    int getX()
-    void setX(int newX)
-    int getY()
-    void setY(int new Y)
-    int getWidth()
-    void setWidth(int newWidth)
-    int getHeight()
-    void setHeight(int newHeight)
-    int getColor()
-    void setColor(int newColor)
-    void close()
-```
-
-## TextureElement:
-```lua
-    String getKey()
-    void setKey(int String newKey)
-    int getX()
-    void setX(int newX)
-    int getY()
-    void setY(int newY)
-    double getU()
-    void setU(double newU)
-    double getV()
-    void setV(double newV)
-    int getWidth()
-    void setWidth(int newWidth)
-    int getHeight()
-    void setHeight(int newHeight)
-    int getTexWidth()
-    void setTexWidth(int newTexWidth)
-    int getTexHeight()
-    void setTexHeight(int newTexHeight)
-    void close()
+    LabelElement setContent(String newContent)
+    LabelElement setX(int newX)
+    LabelElement setY(int newY)
+    LabelElement setPos(int newX, int newY)
+    LabelElement setColor(Color newColor)
+    LabelElement setShadow(boolean newState)
 ```
 
 ## TooltipElement:
 ```lua
     String getContent();
-    void setContent(String content);
     int getX();
-    void setX(int newX);
     int getY();
-    void setY(int newY);
-    void close();
+    void setContent(String content)
+    TooltipElement setX(int newX);
+    TooltipElement setY(int newY);
+    TooltipElement setPos(int newX, int newY)
+```
+
+## RectElement:
+```lua
+    int getX()
+    int getY()
+    int getWidth()
+    int getHeight()
+    Color getColor()
+    RectElement setX(int newX)
+    RectElement setY(int newY)
+    RectElement setPos(int newX, int newY)
+    RectElement setWidth(int newWidth)
+    RectElement setHeight(int newHeight)
+    RectElement setSize(int newWidth, int newHeight)
+    RectElement setColor(Color newColor)
+```
+
+## TextureElement:
+```lua
+    Key getKey()
+    int getX()
+    int getY()
+    double getU()
+    double getV()
+    int getWidth()
+    int getHeight()
+    int getTexWidth()
+    int getTexHeight()
+    TextureElement setKey(Key newKey)
+    TextureElement setX(int newX)
+    TextureElement setY(int newY)
+    TextureElement setPos(int newX, int newY)
+    TextureElement setU(double newU)
+    TextureElement setV(double newV)
+    TextureElement setUV(double newU, double newV)
+    TextureElement setWidth(int newWidth)
+    TextureElement setHeight(int newHeight)
+    TextureElement setSize(int newWidth, int newHeight)
+    TextureElement setTexWidth(int newTexWidth)
+    TextureElement setTexHeight(int newTexHeight)
+    TextureElement setTexSize(int newTexWidth, int newTexHeight)
 ```

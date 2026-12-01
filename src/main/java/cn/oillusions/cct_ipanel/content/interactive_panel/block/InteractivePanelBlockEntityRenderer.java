@@ -1,23 +1,19 @@
 package cn.oillusions.cct_ipanel.content.interactive_panel.block;
 
 import cn.oillusions.cct_ipanel.CCTInteractivePanel;
-import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelGraphics;
-import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelRenderer;
-import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelState;
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelGraphics;
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelRenderer;
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelState;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;

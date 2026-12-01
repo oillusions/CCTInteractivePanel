@@ -1,11 +1,16 @@
-package cn.oillusions.cct_ipanel.content.interactive_panel;
+package cn.oillusions.cct_ipanel.foundation.element;
 
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelGraphics;
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelState;
 import dan200.computercraft.api.lua.IDynamicLuaObject;
+import dan200.computercraft.api.lua.LuaFunction;
 import org.jetbrains.annotations.NotNull;
 
-public abstract class Element implements IDynamicLuaObject {
-    private long ID;
+public abstract class Element {
+    private String ID;
     protected InteractivePanelState state;
+
+    protected String[] functions;
 
     public abstract void render(@NotNull InteractivePanelGraphics graphics);
 
@@ -13,17 +18,26 @@ public abstract class Element implements IDynamicLuaObject {
         this.state = state;
     }
 
-    public void setID(long ID) { this.ID = ID; }
-    public long ID() { return ID; }
+    public void setID(String ID) { this.ID = ID; }
 
+    @LuaFunction
+    public String getID() { return ID; }
+
+    @LuaFunction
     public boolean isDirty() {
         if (state == null) return false;
         return state.isDirty(this);
     }
 
+    @LuaFunction
     public boolean isRemove() {
         if (state == null) return true;
         return state.isRemove(this);
+    }
+
+    @LuaFunction
+    public void close() {
+        setRemove();
     }
 
     public void setRemove() {

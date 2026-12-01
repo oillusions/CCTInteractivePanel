@@ -1,9 +1,9 @@
 package cn.oillusions.cct_ipanel.content.interactive_panel.element;
 
 import cn.oillusions.cct_ipanel.CCTInteractivePanel;
-import cn.oillusions.cct_ipanel.content.interactive_panel.Element;
-import cn.oillusions.cct_ipanel.content.interactive_panel.ElementType;
-import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelGraphics;
+import cn.oillusions.cct_ipanel.foundation.element.Element;
+import cn.oillusions.cct_ipanel.foundation.element.ElementType;
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelGraphics;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -12,17 +12,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 
-public class TooltipElement extends Element implements IDynamicLuaObject {
+public class TooltipElement extends Element {
     protected String content;
     protected int x;
     protected int y;
-
-    public static final String[] FUNCTIONS = {
-        "getContent", "setContent",
-        "getX", "setX",
-        "getY", "setY",
-        "close"
-    };
 
     public static final MapCodec<TooltipElement> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
         Codec.STRING.fieldOf("content").forGetter(TooltipElement::getContent),
@@ -40,6 +33,13 @@ public class TooltipElement extends Element implements IDynamicLuaObject {
         this.y = y;
     }
 
+    public TooltipElement() {
+        this(
+            "",
+            0, 0
+        );
+    }
+
     public String getContent() {
         return content;
     }
@@ -52,19 +52,37 @@ public class TooltipElement extends Element implements IDynamicLuaObject {
         return y;
     }
 
-    public void setContent(@NotNull String newContent) {
+    @LuaFunction
+    public TooltipElement setContent(@NotNull String newContent) {
         this.content = newContent;
         setDirty();
+
+        return this;
     }
 
-    public void setX(int newX) {
+    @LuaFunction
+    public TooltipElement setX(int newX) {
         this.x = newX;
         setDirty();
+
+        return this;
     }
 
-    public void setY(int newY) {
+    @LuaFunction
+    public TooltipElement setY(int newY) {
         this.y = newY;
         setDirty();
+
+        return this;
+    }
+
+    @LuaFunction
+    public TooltipElement setPos(int newX, int newY) {
+        this.x = newX;
+        this.y = newY;
+        setDirty();
+
+        return this;
     }
 
     @Override
@@ -75,45 +93,6 @@ public class TooltipElement extends Element implements IDynamicLuaObject {
     @Override
     public ElementType<?> getType() {
         return TYPE;
-    }
-
-    @Override
-    public String @NotNull [] getMethodNames() {
-        return FUNCTIONS;
-    }
-
-    @Override
-    @NotNull
-    public MethodResult callMethod(
-        @NotNull ILuaContext context,
-        int i,
-        @NotNull IArguments args
-    ) throws LuaException {
-        switch (i) {
-            case 0 -> { return MethodResult.of(getContent()); }
-            case 2 -> { return MethodResult.of(getX()); }
-            case 4 -> { return MethodResult.of(getY()); }
-            case 1 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof String newContent) {
-                    setContent(newContent);
-                }
-            }
-            case 3 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof Number newX) {
-                    setX(newX.intValue());
-                }
-            }
-            case 5 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof Number newY) {
-                    setY(newY.intValue());
-                }
-            }
-            case 6 -> setRemove();
-        }
-        return MethodResult.of();
     }
 
     @Override

@@ -1,6 +1,6 @@
 package cn.oillusions.cct_ipanel.util;
 
-import cn.oillusions.cct_ipanel.content.interactive_panel.AreaPos;
+import cn.oillusions.cct_ipanel.foundation.AreaPos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;

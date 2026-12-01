@@ -1,50 +1,33 @@
 package cn.oillusions.cct_ipanel.content.interactive_panel.element;
 
 import cn.oillusions.cct_ipanel.CCTInteractivePanel;
-import cn.oillusions.cct_ipanel.content.interactive_panel.Element;
-import cn.oillusions.cct_ipanel.content.interactive_panel.ElementType;
-import cn.oillusions.cct_ipanel.content.interactive_panel.InteractivePanelGraphics;
+import cn.oillusions.cct_ipanel.foundation.element.Element;
+import cn.oillusions.cct_ipanel.foundation.element.ElementType;
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelGraphics;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dan200.computercraft.api.lua.*;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Locale;
-
-public class TextureElement extends Element implements IDynamicLuaObject {
+public class TextureElement extends Element {
     protected ResourceLocation key;
     protected int x;
     protected int y;
-    protected float u;
-    protected float v;
+    protected double u;
+    protected double v;
     protected int width;
     protected int height;
     protected int textureWidth;
     protected int textureHeight;
 
-
-    public static final String[] FUNCTIONS = {
-        "getKey", "setKey",
-        "getX", "setX",
-        "getY", "setY",
-        "getU", "setU",
-        "getV", "setV",
-        "getWidth", "setWidth",
-        "getHeight", "setHeight",
-        "getTexWidth", "setTexWidth",
-        "getTexHeight", "setTexHeight",
-        "close"
-    };
-
     public static final MapCodec<TextureElement> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
         Codec.STRING.fieldOf("key").forGetter(e -> e.getKey().toString()),
         Codec.INT.fieldOf("x").forGetter(TextureElement::getX),
         Codec.INT.fieldOf("y").forGetter(TextureElement::getY),
-        Codec.FLOAT.fieldOf("u").forGetter(TextureElement::getU),
-        Codec.FLOAT.fieldOf("v").forGetter(TextureElement::getV),
+        Codec.DOUBLE.fieldOf("u").forGetter(TextureElement::getU),
+        Codec.DOUBLE.fieldOf("v").forGetter(TextureElement::getV),
         Codec.INT.fieldOf("width").forGetter(TextureElement::getWidth),
         Codec.INT.fieldOf("height").forGetter(TextureElement::getHeight),
         Codec.INT.fieldOf("texWidth").forGetter(TextureElement::getWidth),
@@ -57,8 +40,8 @@ public class TextureElement extends Element implements IDynamicLuaObject {
         @NotNull String key,
         int x,
         int y,
-        float u,
-        float v,
+        double u,
+        double v,
         int width,
         int height,
         int texWidth,
@@ -75,162 +58,163 @@ public class TextureElement extends Element implements IDynamicLuaObject {
         this.textureHeight = texHeight;
     }
 
-    public ResourceLocation getKey() { return key; }
+    public TextureElement() {
+        this(
+            "",
+            0, 0,
+            0, 0,
+            10, 10,
+            16, 16
+        );
+    }
 
+    @LuaFunction
+    public String getKey() { return key.toString(); }
+
+    @LuaFunction
     public int getX() {
         return x;
     }
 
+    @LuaFunction
     public int getY() {
         return y;
     }
 
-    public float getU() { return u; }
+    @LuaFunction
+    public double getU() { return u; }
 
-    public float getV() { return v; }
+    @LuaFunction
+    public double getV() { return v; }
 
+    @LuaFunction
     public int getWidth() { return width; }
 
+    @LuaFunction
     public int getHeight() { return height; }
 
+    @LuaFunction
     public int getTexWidth() { return textureWidth; }
 
+    @LuaFunction
     public int getTexHeight() { return textureHeight; }
 
-    public void setKey(ResourceLocation newKey) {
-        this.key = newKey;
+    @LuaFunction
+    public TextureElement setKey(@NotNull String newKey) {
+        this.key = ResourceLocation.parse(newKey);
         setDirty();
+
+        return this;
     }
 
-    public void setX(int newX) {
+    @LuaFunction
+    public TextureElement setX(int newX) {
         this.x = newX;
         setDirty();
+
+        return this;
     }
 
-    public void setY(int newY) {
+    @LuaFunction
+    public TextureElement setY(int newY) {
         this.y = newY;
         setDirty();
+
+        return this;
     }
 
-    public void setU(float newU) {
+    @LuaFunction
+    public TextureElement setPos(int newX, int newY) {
+        this.x = newX;
+        this.y = newY;
+        setDirty();
+
+        return this;
+    }
+
+    @LuaFunction
+    public TextureElement setU(double newU) {
         this.u = newU;
         setDirty();
+
+        return this;
     }
 
-    public void setV(float newV) {
+    @LuaFunction
+    public TextureElement setV(double newV) {
         this.v = newV;
         setDirty();
+
+        return this;
     }
 
-    public void setWidth(int newWidth) {
+    @LuaFunction
+    public TextureElement setUV(int newU, int newV) {
+        this.u = newU;
+        this.v = newV;
+        setDirty();
+
+        return this;
+    }
+
+    @LuaFunction
+    public TextureElement setWidth(int newWidth) {
         this.width = newWidth;
         setDirty();
+
+        return this;
     }
 
-    public void setHeight(int newHeight) {
+    @LuaFunction
+    public TextureElement setHeight(int newHeight) {
         this.height = newHeight;
         setDirty();
+
+        return this;
     }
 
-    public void setTexWidth(int newTexWidth) {
+    @LuaFunction
+    public TextureElement setSize(int newWidth, int newHeight) {
+        this.width = newWidth;
+        this.height = newHeight;
+        setDirty();
+
+        return this;
+    }
+
+    @LuaFunction
+    public TextureElement setTexWidth(int newTexWidth) {
         this.textureWidth = newTexWidth;
         setDirty();
+
+        return this;
     }
 
-    public void setTexHeight(int newTexHeight) {
+    @LuaFunction
+    public TextureElement setTexHeight(int newTexHeight) {
         this.textureHeight = newTexHeight;
         setDirty();
+
+        return this;
+    }
+
+    @LuaFunction
+    public TextureElement setTexSize(int newTexWidth, int newTexHeight) {
+        this.textureWidth = newTexWidth;
+        this.textureHeight = newTexHeight;
+        setDirty();
+
+        return this;
     }
 
     @Override
     public void render(@NotNull InteractivePanelGraphics graphics) {
-        graphics.blit(key, x, y, u, v, width, height, width, height);
+        graphics.blit(key, x, y, (float) u, (float) v, width, height, width, height);
     }
 
     @Override
     public ElementType<?> getType() {
         return TYPE;
-    }
-
-    @Override
-    public String @NotNull [] getMethodNames() {
-        return FUNCTIONS;
-    }
-
-    @Override
-    @NotNull
-    public MethodResult callMethod(
-        @NotNull ILuaContext context,
-        int i,
-        @NotNull IArguments args
-    ) throws LuaException {
-        switch (i) {
-            case 0 -> { return MethodResult.of(getKey()); }
-            case 2 -> { return MethodResult.of(getX()); }
-            case 4 -> { return MethodResult.of(getY()); }
-            case 6 -> { return MethodResult.of(getU()); }
-            case 8 -> { return MethodResult.of(getV()); }
-            case 10 -> { return MethodResult.of(getWidth()); }
-            case 12 -> { return MethodResult.of(getHeight()); }
-            case 14 -> { return MethodResult.of(getTexWidth()); }
-            case 16 -> { return MethodResult.of(getTexHeight()); }
-            case 1 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof String newKey) {
-                    setKey(ResourceLocation.parse(newKey));
-                }
-            }
-            case 3 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof Number newX) {
-                    setX(newX.intValue());
-                }
-            }
-            case 5 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof Number newU) {
-                    setU(newU.floatValue());
-                }
-            }
-            case 7 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof Number newV) {
-                    setV(newV.floatValue());
-                }
-            }
-            case 9 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof Number newY) {
-                    setY(newY.intValue());
-                }
-            }
-            case 11 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof Number newWidth) {
-                    setWidth(newWidth.intValue());
-                }
-            }
-            case 13 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof Number newHeight) {
-                    setHeight(newHeight.intValue());
-                }
-            }
-            case 15 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof Number newTexWidth) {
-                    setTexWidth(newTexWidth.intValue());
-                }
-            }
-            case 17 -> {
-                if (args.count() == 0) throw new LuaException("赋值参数为空");
-                if (args.get(0) instanceof Number newTexHeight) {
-                    setTexHeight(newTexHeight.intValue());
-                }
-            }
-            case 18 -> setRemove();
-        }
-        return MethodResult.of();
     }
 
     @Override

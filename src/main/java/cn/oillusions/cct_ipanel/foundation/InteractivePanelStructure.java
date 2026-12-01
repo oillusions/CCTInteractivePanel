@@ -1,7 +1,4 @@
-package cn.oillusions.cct_ipanel.content.interactive_panel;
-
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+package cn.oillusions.cct_ipanel.foundation;
 
 import java.util.UUID;
 
