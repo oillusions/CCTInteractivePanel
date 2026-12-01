@@ -84,6 +84,13 @@ public class InteractivePanelBlockEntity extends BlockEntity {
         Queue<InteractivePanelBlockEntity> members = new ArrayDeque<>(discover(this));
 
         if (isRemove) { members.remove(this); }
+        if (members.isEmpty()) {
+            if (stateID == null) return;
+            if (CCTInteractivePanel.getStateManager(level) instanceof ServerInteractivePanelStateManager manager) {
+                manager.remove(stateID);
+            }
+            return;
+        }
 
         Direction facing = getBlockState().getValue(InteractivePanelBlock.FACING);
 
@@ -92,7 +99,7 @@ public class InteractivePanelBlockEntity extends BlockEntity {
         for (var member : members) {
             AreaPos uv = Utils.uv(member.getBlockPos(), facing);
             origin = origin == null ? uv : origin.min(uv);
-            end = end == null ? uv : origin.max(uv);
+            end = end == null ? uv : end.max(uv);
         }
 
         UUID ID = null;
@@ -111,6 +118,7 @@ public class InteractivePanelBlockEntity extends BlockEntity {
         }
 
         var structure = new InteractivePanelStructure(origin, end, ID);
+
         if (level instanceof ServerLevel serverLevel) {
             for (var member : members) {
                 member.structure = structure;
@@ -123,6 +131,12 @@ public class InteractivePanelBlockEntity extends BlockEntity {
                 member.stateID = structure.stateID();
             }
         }
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        resize(false);
     }
 
     @Override

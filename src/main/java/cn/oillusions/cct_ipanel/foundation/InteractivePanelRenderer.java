@@ -23,16 +23,12 @@ public class InteractivePanelRenderer {
         PoseStack poseStack = graphics.pose();
         poseStack.pushPose();
 
-        poseStack.pushPose();
-        poseStack.scale(2.0f, 2.0f, 1.0f);
-
         Collection<Element> elements = state.elements().values();
 
         for (Element element : elements) {
             element.render(graphics);
         }
 
-        poseStack.popPose();
         poseStack.popPose();
     }
 }

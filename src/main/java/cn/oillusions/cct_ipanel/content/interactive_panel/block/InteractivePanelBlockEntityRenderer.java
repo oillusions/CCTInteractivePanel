@@ -19,7 +19,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 public class InteractivePanelBlockEntityRenderer implements BlockEntityRenderer<InteractivePanelBlockEntity> {
-    public static final int RENDER_RESOLUTION = 512;
+    public static final int RENDER_RESOLUTION = 256;
 
     private final Minecraft mc = Minecraft.getInstance();
     private final BlockEntityRendererProvider.Context context;
@@ -108,7 +108,7 @@ public class InteractivePanelBlockEntityRenderer implements BlockEntityRenderer<
 
         InteractivePanelState state = be.interactivePanelState();
         if (state != null) {
-            iPanelRenderer.render(graphics, getTarget(), state, 0, 0);
+            iPanelRenderer.render(graphics, getTarget(), state, uv.x, uv.y);
         }
 
         target.unbindWrite();
@@ -122,7 +122,7 @@ public class InteractivePanelBlockEntityRenderer implements BlockEntityRenderer<
 
     private static TextureTarget getTarget() {
         if (target == null) {
-            target = new TextureTarget(RENDER_RESOLUTION, RENDER_RESOLUTION, true, Minecraft.ON_OSX);
+            target = new TextureTarget(RENDER_RESOLUTION * 2, RENDER_RESOLUTION * 2, true, Minecraft.ON_OSX);
             target.setClearColor(0, 0, 0, 1);
         }
         return target;

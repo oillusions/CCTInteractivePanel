@@ -1,13 +1,13 @@
 package cn.oillusions.cct_ipanel.content.interactive_panel;
 
 import cn.oillusions.cct_ipanel.CCTInteractivePanel;
+import cn.oillusions.cct_ipanel.content.interactive_panel.block.InteractivePanelBlockEntityRenderer;
 import cn.oillusions.cct_ipanel.foundation.InteractivePanelState;
 import cn.oillusions.cct_ipanel.content.interactive_panel.block.InteractivePanelBlockEntity;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.LabelElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.RectElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.TextureElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.TooltipElement;
-import cn.oillusions.cct_ipanel.foundation.InteractivePanelStructure;
 import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.peripheral.IPeripheral;
 import org.jetbrains.annotations.NotNull;
@@ -96,8 +96,21 @@ public class InteractivePanelPeripheral implements IPeripheral {
     }
 
     @LuaFunction(mainThread = true)
-    InteractivePanelStructure getStructure() {
-        return be.getStructure();
+    public int width() {
+        var structure = be.getStructure();
+        if (structure != null) {
+            return structure.width() * InteractivePanelBlockEntityRenderer.RENDER_RESOLUTION;
+        }
+        return 0;
+    }
+
+    @LuaFunction(mainThread = true)
+    public int height() {
+        var structure = be.getStructure();
+        if (structure != null) {
+            return structure.height() * InteractivePanelBlockEntityRenderer.RENDER_RESOLUTION;
+        }
+        return 0;
     }
 
     @LuaFunction(mainThread = true)
