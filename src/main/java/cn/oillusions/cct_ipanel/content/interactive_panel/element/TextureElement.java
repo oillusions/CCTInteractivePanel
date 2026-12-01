@@ -102,7 +102,6 @@ public class TextureElement extends Element {
     @LuaFunction
     public TextureElement setKey(@NotNull String newKey) {
         this.key = ResourceLocation.parse(newKey);
-        setDirty();
 
         return this;
     }
@@ -110,7 +109,6 @@ public class TextureElement extends Element {
     @LuaFunction
     public TextureElement setX(int newX) {
         this.x = newX;
-        setDirty();
 
         return this;
     }
@@ -118,7 +116,6 @@ public class TextureElement extends Element {
     @LuaFunction
     public TextureElement setY(int newY) {
         this.y = newY;
-        setDirty();
 
         return this;
     }
@@ -127,7 +124,6 @@ public class TextureElement extends Element {
     public TextureElement setPos(int newX, int newY) {
         this.x = newX;
         this.y = newY;
-        setDirty();
 
         return this;
     }
@@ -135,7 +131,6 @@ public class TextureElement extends Element {
     @LuaFunction
     public TextureElement setU(double newU) {
         this.u = newU;
-        setDirty();
 
         return this;
     }
@@ -143,7 +138,6 @@ public class TextureElement extends Element {
     @LuaFunction
     public TextureElement setV(double newV) {
         this.v = newV;
-        setDirty();
 
         return this;
     }
@@ -152,7 +146,6 @@ public class TextureElement extends Element {
     public TextureElement setUV(int newU, int newV) {
         this.u = newU;
         this.v = newV;
-        setDirty();
 
         return this;
     }
@@ -160,7 +153,6 @@ public class TextureElement extends Element {
     @LuaFunction
     public TextureElement setWidth(int newWidth) {
         this.width = newWidth;
-        setDirty();
 
         return this;
     }
@@ -168,7 +160,6 @@ public class TextureElement extends Element {
     @LuaFunction
     public TextureElement setHeight(int newHeight) {
         this.height = newHeight;
-        setDirty();
 
         return this;
     }
@@ -177,7 +168,6 @@ public class TextureElement extends Element {
     public TextureElement setSize(int newWidth, int newHeight) {
         this.width = newWidth;
         this.height = newHeight;
-        setDirty();
 
         return this;
     }
@@ -185,7 +175,6 @@ public class TextureElement extends Element {
     @LuaFunction
     public TextureElement setTexWidth(int newTexWidth) {
         this.textureWidth = newTexWidth;
-        setDirty();
 
         return this;
     }
@@ -193,7 +182,6 @@ public class TextureElement extends Element {
     @LuaFunction
     public TextureElement setTexHeight(int newTexHeight) {
         this.textureHeight = newTexHeight;
-        setDirty();
 
         return this;
     }
@@ -202,7 +190,6 @@ public class TextureElement extends Element {
     public TextureElement setTexSize(int newTexWidth, int newTexHeight) {
         this.textureWidth = newTexWidth;
         this.textureHeight = newTexHeight;
-        setDirty();
 
         return this;
     }

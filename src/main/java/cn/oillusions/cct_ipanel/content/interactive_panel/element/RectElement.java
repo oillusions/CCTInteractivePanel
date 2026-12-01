@@ -64,19 +64,16 @@ public class RectElement extends Element {
 
     public void setX(int newX) {
         this.x = newX;
-        setDirty();
     }
 
     public void setY(int newY) {
         this.y = newY;
-        setDirty();
     }
 
     @LuaFunction
     public RectElement setPos(int newX, int newY) {
         this.x = newX;
         this.y = newY;
-        setDirty();
 
         return this;
     }
@@ -84,7 +81,6 @@ public class RectElement extends Element {
     @LuaFunction
     public RectElement setWidth(int newWidth) {
         this.width = newWidth;
-        setDirty();
 
         return this;
     }
@@ -92,7 +88,6 @@ public class RectElement extends Element {
     @LuaFunction
     public RectElement setHeight(int newHeight) {
         this.height = newHeight;
-        setDirty();
 
         return this;
     }
@@ -101,7 +96,6 @@ public class RectElement extends Element {
     public RectElement setSize(int newWidth, int newHeight) {
         this.width = newWidth;
         this.height = newHeight;
-        setDirty();
 
         return this;
     }
@@ -109,7 +103,6 @@ public class RectElement extends Element {
     @LuaFunction
     public RectElement setColor(int newColor) {
         this.color = newColor;
-        setDirty();
 
         return this;
     }

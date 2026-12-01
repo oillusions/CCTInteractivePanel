@@ -101,7 +101,6 @@ public class CursorInteractiveElement extends Element {
     public CursorInteractiveElement setPos(int newX, int newY) {
         this.x = newX;
         this.y = newY;
-        setDirty();
 
         return this;
     }
@@ -114,7 +113,6 @@ public class CursorInteractiveElement extends Element {
     public CursorInteractiveElement setSize(int newWidth, int newHeight) {
         this.width = newWidth;
         this.height = newHeight;
-        setDirty();
 
         return this;
     }

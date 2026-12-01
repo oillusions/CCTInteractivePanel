@@ -88,9 +88,11 @@ public class InteractivePanelBlockEntity extends BlockEntity {
         Direction facing = getBlockState().getValue(InteractivePanelBlock.FACING);
 
         AreaPos origin = null;
+        AreaPos size = null;
         for (var member : members) {
             AreaPos uv = Utils.uv(member.getBlockPos(), facing);
             origin = origin == null ? uv : origin.min(uv);
+            size = size == null ? uv : origin.max(uv);
         }
 
         UUID ID = null;
@@ -104,11 +106,11 @@ public class InteractivePanelBlockEntity extends BlockEntity {
             if (CCTInteractivePanel.getStateManager(level) instanceof ServerInteractivePanelStateManager manager) {
                 var state = manager.allocState();
                 if (state == null) return;
-                ID = state.ID();
+                ID = state.getID();
             }
         }
 
-        var structure = new InteractivePanelStructure(origin, ID);
+        var structure = new InteractivePanelStructure(origin, size, ID);
         if (level instanceof ServerLevel serverLevel) {
             for (var member : members) {
                 member.structure = structure;

@@ -71,7 +71,6 @@ public class LabelElement extends Element {
     public LabelElement setPos(int newX, int newY) {
         this.x = newX;
         this.y = newY;
-        setDirty();
 
         return this;
     }
@@ -88,15 +87,14 @@ public class LabelElement extends Element {
 
 
     @LuaFunction
-    public void setContent(@NotNull String newContent) {
+    public LabelElement setContent(@NotNull String newContent) {
         this.content = newContent;
-        setDirty();
+        return this;
     }
 
     @LuaFunction
     public LabelElement setX(int newX) {
         this.x = newX;
-        setDirty();
 
         return this;
     }
@@ -104,7 +102,6 @@ public class LabelElement extends Element {
     @LuaFunction
     public LabelElement setY(int newY) {
         this.y = newY;
-        setDirty();
 
         return this;
     }
@@ -112,7 +109,6 @@ public class LabelElement extends Element {
     @LuaFunction
     public LabelElement setColor(int newColor) {
         this.color = newColor;
-        setDirty();
 
         return this;
     }
@@ -120,7 +116,6 @@ public class LabelElement extends Element {
     @LuaFunction
     public LabelElement setShadow(boolean newState) {
         this.shadow = newState;
-        setDirty();
 
         return this;
     }

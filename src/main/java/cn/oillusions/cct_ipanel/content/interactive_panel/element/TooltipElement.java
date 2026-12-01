@@ -55,7 +55,6 @@ public class TooltipElement extends Element {
     @LuaFunction
     public TooltipElement setContent(@NotNull String newContent) {
         this.content = newContent;
-        setDirty();
 
         return this;
     }
@@ -63,7 +62,6 @@ public class TooltipElement extends Element {
     @LuaFunction
     public TooltipElement setX(int newX) {
         this.x = newX;
-        setDirty();
 
         return this;
     }
@@ -71,7 +69,6 @@ public class TooltipElement extends Element {
     @LuaFunction
     public TooltipElement setY(int newY) {
         this.y = newY;
-        setDirty();
 
         return this;
     }
@@ -80,7 +77,6 @@ public class TooltipElement extends Element {
     public TooltipElement setPos(int newX, int newY) {
         this.x = newX;
         this.y = newY;
-        setDirty();
 
         return this;
     }

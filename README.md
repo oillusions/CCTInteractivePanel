@@ -43,7 +43,6 @@
 ## Element:
 ```lua
     String getID()
-    boolean isDirty()
     boolean isRemove()
     void close()
 ```

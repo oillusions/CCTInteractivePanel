@@ -14,17 +14,22 @@ import org.jspecify.annotations.Nullable;
 
 public class InteractivePanelPeripheral implements IPeripheral {
     protected final InteractivePanelBlockEntity be;
+    protected InteractivePanelState state;
 
     public InteractivePanelPeripheral(@NotNull InteractivePanelBlockEntity be) {
         this.be = be;
+        this.state = state();
+
     }
 
     @Nullable
     public InteractivePanelState state() {
+        if (this.state != null) return this.state;
         var state = be.interactivePanelState();
         if (state == null) {
             CCTInteractivePanel.LOGGER.warn("获取交互面板状态示例异常");
         }
+        this.state = state;
         return state;
     }
 
@@ -87,6 +92,17 @@ public class InteractivePanelPeripheral implements IPeripheral {
             return state.isImmediate();
         }
         return false;
+    }
+
+    @LuaFunction(mainThread = true)
+    public void sync() {}
+
+    @LuaFunction
+    public void flush() {
+        var state = state();
+        if (state != null) {
+            state.flush();
+        }
     }
 
     @Override

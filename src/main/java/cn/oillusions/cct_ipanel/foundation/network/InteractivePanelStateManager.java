@@ -1,14 +1,10 @@
 package cn.oillusions.cct_ipanel.foundation.network;
 
-import cn.oillusions.cct_ipanel.CCTInteractivePanel;
 import cn.oillusions.cct_ipanel.foundation.InteractivePanelState;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.ClientPayloadContext;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.network.handling.ServerPayloadContext;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -22,64 +18,47 @@ public class InteractivePanelStateManager {
     public InteractivePanelStateManager() {}
 
     @Nullable
-    public InteractivePanelState getState(UUID stateID) {
-        if (stateID == null) return null;
-        if (!states.containsKey(stateID)) {
-            InteractivePanelState newState = new InteractivePanelState(stateID, this);
-            states.put(stateID, newState);
-            if (states.containsKey(stateID)) {
-                return newState;
-            }
-            return null;
-        }
-        return states.get(stateID);
-    }
+    public InteractivePanelState getState(@NotNull UUID stateID) { return null; };
 
-    public void setDirty(@NotNull InteractivePanelState state) {
-        if (states.containsKey(state.ID())) {
-            dirtySet.add(state);
-        }
-    }
-    public void setDirty(UUID id) {
-        if (states.containsKey(id)) {
-            dirtySet.add(states.get(id));
-        }
-    }
-
-    public void clearDirty(@NotNull InteractivePanelState state) {
-        dirtySet.remove(state);
-    }
-
-    public void clearDirty(UUID ID) {
+    public void clearDirty(@NotNull UUID ID) {
         if (states.containsKey(ID)) {
             dirtySet.remove(states.get(ID));
         }
     }
 
     public void remove(@NotNull InteractivePanelState state) {
-        if (states.containsKey(state.ID())) {
+        if (states.containsKey(state.getID())) {
             removeSet.add(state);
         }
     }
 
-    public void remove(UUID id) {
+    public void remove(@NotNull UUID id) {
         if (states.containsKey(id)) {
             removeSet.add(states.get(id));
         }
     }
 
-    public void sync() {
+    public void sync(@NotNull InteractivePanelState state) {
+        if (states.containsKey(state.getID())) {
+            dirtySet.add(state);
+        }
+        sync(false);
+    }
+
+    public void sync(InteractivePanelSyncPacketPayload payload, IPayloadContext context) {};
+
+    public void sync(boolean full) {
         if (removeSet.isEmpty() && dirtySet.isEmpty()) return;
 
         CompoundTag syncTag = new CompoundTag();
 
-        if (!removeSet.isEmpty()) {
+        if (!full && !removeSet.isEmpty()) {
             ListTag removes = new ListTag();
             for (InteractivePanelState state : removeSet) {
                 CompoundTag content = new CompoundTag();
-                content.putUUID("id", state.ID());
+                content.putUUID("id", state.getID());
                 removes.add(content);
-                states.remove(state.ID());
+                states.remove(state.getID());
                 dirtySet.remove(state);
             }
             removeSet.clear();
@@ -91,76 +70,16 @@ public class InteractivePanelStateManager {
             for (InteractivePanelState state : dirtySet) {
                 CompoundTag stateTag = new CompoundTag();
 
-                stateTag.putUUID("id", state.ID());
-                stateTag.put("content", state.sync(false));
+                stateTag.putUUID("id", state.getID());
+                stateTag.put("content", state.encode(false));
                 updates.add(stateTag);
-                state.clearDirtyAll();
+                state.markSynced();
             }
             dirtySet.clear();
             syncTag.put("updates", updates);
         }
 
         PacketDistributor.sendToAllPlayers(new InteractivePanelSyncPacketPayload(syncTag));
-    }
-
-    public void sync(InteractivePanelSyncPacketPayload payload, IPayloadContext context) {
-        if (context instanceof ServerPayloadContext) {
-            sync(payload.tag());
-        } else if (context instanceof ClientPayloadContext) {
-            sync(payload.tag());
-
-        }
-    }
-
-    protected void sync(@NotNull Tag content) {
-        if (content.getType() == CompoundTag.TYPE) {
-            CompoundTag syncTag = (CompoundTag) content;
-
-            if (syncTag.contains("removes")) {
-                Tag removesTag = syncTag.get("removes");
-                if (removesTag != null) {
-                    if (removesTag.getType() == ListTag.TYPE) {
-                        ListTag removes = (ListTag) removesTag;
-                        for (Tag tag : removes) {
-                            if (tag.getType() == CompoundTag.TYPE) {
-                                CompoundTag contentTag = (CompoundTag) tag;
-                                if (contentTag.hasUUID("id")) {
-                                    UUID stateID = contentTag.getUUID("id");
-                                    states.remove(stateID);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (syncTag.contains("updates")) {
-                Tag updatesTag = syncTag.get("updates");
-                if (updatesTag != null) {
-                    if (updatesTag.getType() == ListTag.TYPE) {
-                        ListTag updates = (ListTag) updatesTag;
-                        for (Tag tag : updates) {
-                            if (tag.getType() == CompoundTag.TYPE) {
-                                CompoundTag stateTag = (CompoundTag) tag;
-
-                                if (!stateTag.contains("id")) continue;
-                                UUID id = stateTag.getUUID("id");
-                                InteractivePanelState state = getState(id);
-                                if (state == null) {
-                                    CCTInteractivePanel.LOGGER.warn("获取交互面板状态示例异常");
-                                } else {
-                                    if (!stateTag.contains("content")) continue;
-                                    Tag contentTag = stateTag.get("content");
-                                    if (contentTag != null) {
-                                        state.sync(contentTag);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
     }
 }
 
