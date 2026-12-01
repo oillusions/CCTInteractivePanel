@@ -98,28 +98,28 @@ public class CursorInteractiveElement extends Element {
     }
 
     @LuaFunction
-    public CursorInteractiveElement setPos(int newX, int newY) {
-        this.x = newX;
-        this.y = newY;
+    public CursorInteractiveElement setPos(int x, int y) {
+        this.x = x;
+        this.y = y;
 
         return this;
     }
 
-    public void setWidth(int newWidth) { this.width = newWidth; }
+    public void setWidth(int width) { this.width = width; }
 
-    public void setHeight(int newHeight) { this.height = newHeight; }
+    public void setHeight(int height) { this.height = height; }
 
     @LuaFunction
-    public CursorInteractiveElement setSize(int newWidth, int newHeight) {
-        this.width = newWidth;
-        this.height = newHeight;
+    public CursorInteractiveElement setSize(int width, int height) {
+        this.width = width;
+        this.height = height;
 
         return this;
     }
 
-    public void setCursorX(int newCursorX) { this.cursorX = newCursorX; }
+    public void setCursorX(int x) { this.cursorX = x; }
 
-    public void setCursorY(int newCursorY) { this.cursorY = newCursorY; }
+    public void setCursorY(int y) { this.cursorY = y; }
 
     @Override
     public void render(@NotNull InteractivePanelGraphics graphics) {

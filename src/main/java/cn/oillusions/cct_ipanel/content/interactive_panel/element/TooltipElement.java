@@ -53,30 +53,30 @@ public class TooltipElement extends Element {
     }
 
     @LuaFunction
-    public TooltipElement setContent(@NotNull String newContent) {
-        this.content = newContent;
+    public TooltipElement setContent(@NotNull String content) {
+        this.content = content;
 
         return this;
     }
 
     @LuaFunction
-    public TooltipElement setX(int newX) {
-        this.x = newX;
+    public TooltipElement setX(int x) {
+        this.x = x;
 
         return this;
     }
 
     @LuaFunction
-    public TooltipElement setY(int newY) {
-        this.y = newY;
+    public TooltipElement setY(int y) {
+        this.y = y;
 
         return this;
     }
 
     @LuaFunction
-    public TooltipElement setPos(int newX, int newY) {
-        this.x = newX;
-        this.y = newY;
+    public TooltipElement setPos(int x, int y) {
+        this.x = x;
+        this.y = y;
 
         return this;
     }

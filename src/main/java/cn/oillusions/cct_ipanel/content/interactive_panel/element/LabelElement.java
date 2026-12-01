@@ -68,9 +68,9 @@ public class LabelElement extends Element {
     }
 
     @LuaFunction
-    public LabelElement setPos(int newX, int newY) {
-        this.x = newX;
-        this.y = newY;
+    public LabelElement setPos(int X, int Y) {
+        this.x = X;
+        this.y = Y;
 
         return this;
     }
@@ -87,42 +87,42 @@ public class LabelElement extends Element {
 
 
     @LuaFunction
-    public LabelElement setContent(@NotNull String newContent) {
-        this.content = newContent;
+    public LabelElement setContent(@NotNull String content) {
+        this.content = content;
         return this;
     }
 
     @LuaFunction
-    public LabelElement setX(int newX) {
-        this.x = newX;
-
-        return this;
-    }
-
-    @LuaFunction
-    public LabelElement setY(int newY) {
-        this.y = newY;
+    public LabelElement setX(int x) {
+        this.x = x;
 
         return this;
     }
 
     @LuaFunction
-    public LabelElement setColor(int newColor) {
-        this.color = newColor;
+    public LabelElement setY(int y) {
+        this.y = y;
 
         return this;
     }
 
     @LuaFunction
-    public LabelElement setShadow(boolean newState) {
-        this.shadow = newState;
+    public LabelElement setColor(int color) {
+        this.color = color;
+
+        return this;
+    }
+
+    @LuaFunction
+    public LabelElement setShadow(boolean state) {
+        this.shadow = state;
 
         return this;
     }
 
     @Override
     public void render(@NonNull InteractivePanelGraphics graphics) {
-        graphics.drawString(Minecraft.getInstance().font, Component.literal(content), x, y, color, shadow);
+        graphics.drawString(Minecraft.getInstance().font, content, x, y, color, shadow);
     }
 
     @Override

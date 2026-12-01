@@ -49,7 +49,6 @@
 |   接口名   |        作用        |  返回值   |
 |:----------:|:------------------:|:---------:|
 |  `getID`   |     获取元素ID     | `String`  |
-| `isDirty`  |  获取元素是否为脏  | `boolean` |
 | `isRemove` | 获取元素是否已销毁 | `boolean` |
 |  `close`   |      销毁元素      |  `void`   |
 
@@ -60,12 +59,12 @@
     int getY()
     Color getColor()
     boolean isShadow()
-    LabelElement setContent(String newContent)
-    LabelElement setX(int newX)
-    LabelElement setY(int newY)
-    LabelElement setPos(int newX, int newY)
-    LabelElement setColor(Color newColor)
-    LabelElement setShadow(boolean newState)
+    LabelElement setContent(String Content)
+    LabelElement setX(int X)
+    LabelElement setY(int Y)
+    LabelElement setPos(int X, int Y)
+    LabelElement setColor(Color Color)
+    LabelElement setShadow(boolean State)
 ```
 
 ## TooltipElement:
@@ -74,9 +73,9 @@
     int getX();
     int getY();
     void setContent(String content)
-    TooltipElement setX(int newX);
-    TooltipElement setY(int newY);
-    TooltipElement setPos(int newX, int newY)
+    TooltipElement setX(int X);
+    TooltipElement setY(int Y);
+    TooltipElement setPos(int X, int Y)
 ```
 
 ## RectElement:
@@ -86,13 +85,13 @@
     int getWidth()
     int getHeight()
     Color getColor()
-    RectElement setX(int newX)
-    RectElement setY(int newY)
-    RectElement setPos(int newX, int newY)
-    RectElement setWidth(int newWidth)
-    RectElement setHeight(int newHeight)
-    RectElement setSize(int newWidth, int newHeight)
-    RectElement setColor(Color newColor)
+    RectElement setX(int X)
+    RectElement setY(int Y)
+    RectElement setPos(int X, int Y)
+    RectElement setWidth(int Width)
+    RectElement setHeight(int Height)
+    RectElement setSize(int Width, int Height)
+    RectElement setColor(Color Color)
 ```
 
 ## TextureElement:
@@ -100,23 +99,28 @@
     Key getKey()
     int getX()
     int getY()
-    double getU()
-    double getV()
+    double getSrcX()
+    double getSrcY()
     int getWidth()
     int getHeight()
+    int getSrcWidth()
+    int getSrcHeight()
     int getTexWidth()
     int getTexHeight()
-    TextureElement setKey(Key newKey)
-    TextureElement setX(int newX)
-    TextureElement setY(int newY)
-    TextureElement setPos(int newX, int newY)
-    TextureElement setU(double newU)
-    TextureElement setV(double newV)
-    TextureElement setUV(double newU, double newV)
-    TextureElement setWidth(int newWidth)
-    TextureElement setHeight(int newHeight)
-    TextureElement setSize(int newWidth, int newHeight)
-    TextureElement setTexWidth(int newTexWidth)
-    TextureElement setTexHeight(int newTexHeight)
-    TextureElement setTexSize(int newTexWidth, int newTexHeight)
+    TextureElement setKey(Key key)
+    TextureElement setX(int x)
+    TextureElement setY(int y)
+    TextureElement setPos(int x, int y)
+    TextureElement setSrcX(double x)
+    TextureElement setSrcY(double y)
+    TextureElement setSrcPos(double x, double y)
+    TextureElement setWidth(int width)
+    TextureElement setHeight(int height)
+    TextureElement setSize(int Width, int Height)
+    TextureElement setSrcWidth(int SrcWidth)
+    TextureElement setSrcHeight(int SrcHeight)
+    TextureElement setSrcSize(int SrcWidth, int SrcHeight)
+    TextureElement setTexWidth(int TexWidth)
+    TextureElement setTexHeight(int TexHeight)
+    TextureElement setTexSize(int TexWidth, int TexHeight)
 ```

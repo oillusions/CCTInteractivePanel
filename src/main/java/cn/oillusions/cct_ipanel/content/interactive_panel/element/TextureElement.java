@@ -15,24 +15,27 @@ public class TextureElement extends Element {
     protected ResourceLocation key;
     protected int x;
     protected int y;
-    protected double u;
-    protected double v;
+    protected double srcX;
+    protected double srcY;
     protected int width;
     protected int height;
-    protected int textureWidth;
-    protected int textureHeight;
+    protected int srcWidth;
+    protected int srcHeight;
+    protected int texWidth;
+    protected int texHeight;
 
     public static final MapCodec<TextureElement> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-        Codec.STRING.fieldOf("key").forGetter(e -> e.getKey().toString()),
+        Codec.STRING.fieldOf("key").forGetter(TextureElement::getKey),
         Codec.INT.fieldOf("x").forGetter(TextureElement::getX),
         Codec.INT.fieldOf("y").forGetter(TextureElement::getY),
-        Codec.DOUBLE.fieldOf("u").forGetter(TextureElement::getU),
-        Codec.DOUBLE.fieldOf("v").forGetter(TextureElement::getV),
+        Codec.DOUBLE.fieldOf("srcX").forGetter(TextureElement::getSrcX),
+        Codec.DOUBLE.fieldOf("srcY").forGetter(TextureElement::getSrcY),
         Codec.INT.fieldOf("width").forGetter(TextureElement::getWidth),
         Codec.INT.fieldOf("height").forGetter(TextureElement::getHeight),
-        Codec.INT.fieldOf("texWidth").forGetter(TextureElement::getWidth),
-        Codec.INT.fieldOf("texHeight").forGetter(TextureElement::getHeight)
-
+        Codec.INT.fieldOf("srcWidth").forGetter(TextureElement::getSrcWidth),
+        Codec.INT.fieldOf("srcHeight").forGetter(TextureElement::getSrcHeight),
+        Codec.INT.fieldOf("texWidth").forGetter(TextureElement::getTexWidth),
+        Codec.INT.fieldOf("texHeight").forGetter(TextureElement::getTexHeight)
     ).apply(i, TextureElement::new));
     public static final ElementType<TextureElement> TYPE = new ElementType<>(CCTInteractivePanel.modLoc("texture"), CODEC);
 
@@ -40,22 +43,26 @@ public class TextureElement extends Element {
         @NotNull String key,
         int x,
         int y,
-        double u,
-        double v,
+        double srcX,
+        double srcY,
         int width,
         int height,
+        int srcWidth,
+        int srcHeight,
         int texWidth,
         int texHeight
     ) {
         this.key = ResourceLocation.parse(key);
         this.x = x;
         this.y = y;
-        this.u = u;
-        this.v = v;
+        this.srcX = srcX;
+        this.srcY = srcY;
         this.width = width;
         this.height = height;
-        this.textureWidth = texWidth;
-        this.textureHeight = texHeight;
+        this.srcWidth = srcWidth;
+        this.srcHeight = srcHeight;
+        this.texWidth = texWidth;
+        this.texHeight = texHeight;
     }
 
     public TextureElement() {
@@ -63,7 +70,8 @@ public class TextureElement extends Element {
             "",
             0, 0,
             0, 0,
-            10, 10,
+            16, 16,
+            16, 16,
             16, 16
         );
     }
@@ -82,10 +90,10 @@ public class TextureElement extends Element {
     }
 
     @LuaFunction
-    public double getU() { return u; }
+    public double getSrcX() { return srcX; }
 
     @LuaFunction
-    public double getV() { return v; }
+    public double getSrcY() { return srcY; }
 
     @LuaFunction
     public int getWidth() { return width; }
@@ -94,109 +102,137 @@ public class TextureElement extends Element {
     public int getHeight() { return height; }
 
     @LuaFunction
-    public int getTexWidth() { return textureWidth; }
+    public int getSrcWidth() { return srcWidth; }
 
     @LuaFunction
-    public int getTexHeight() { return textureHeight; }
+    public int getSrcHeight() { return srcHeight; }
 
     @LuaFunction
-    public TextureElement setKey(@NotNull String newKey) {
-        this.key = ResourceLocation.parse(newKey);
+    public int getTexWidth() { return texWidth; }
+
+    @LuaFunction
+    public int getTexHeight() { return texHeight; }
+
+    @LuaFunction
+    public TextureElement setKey(@NotNull String key) {
+        this.key = ResourceLocation.parse(key);
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setX(int newX) {
-        this.x = newX;
+    public TextureElement setX(int x) {
+        this.x = x;
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setY(int newY) {
-        this.y = newY;
+    public TextureElement setY(int y) {
+        this.y = y;
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setPos(int newX, int newY) {
-        this.x = newX;
-        this.y = newY;
+    public TextureElement setPos(int x, int y) {
+        this.x = x;
+        this.y = y;
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setU(double newU) {
-        this.u = newU;
+    public TextureElement setSrcX(double x) {
+        this.srcX = x;
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setV(double newV) {
-        this.v = newV;
+    public TextureElement setSrcY(double y) {
+        this.srcY = y;
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setUV(int newU, int newV) {
-        this.u = newU;
-        this.v = newV;
+    public TextureElement setSrcPos(int x, int y) {
+        this.srcX = x;
+        this.srcY = y;
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setWidth(int newWidth) {
-        this.width = newWidth;
+    public TextureElement setWidth(int width) {
+        this.width = width;
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setHeight(int newHeight) {
-        this.height = newHeight;
+    public TextureElement setHeight(int height) {
+        this.height = height;
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setSize(int newWidth, int newHeight) {
-        this.width = newWidth;
-        this.height = newHeight;
+    public TextureElement setSize(int width, int height) {
+        this.width = width;
+        this.height = height;
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setTexWidth(int newTexWidth) {
-        this.textureWidth = newTexWidth;
+    public TextureElement setSrcWidth(int width) {
+        this.srcWidth = width;
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setTexHeight(int newTexHeight) {
-        this.textureHeight = newTexHeight;
+    public TextureElement setSrcHeight(int height) {
+        this.srcHeight = height;
 
         return this;
     }
 
     @LuaFunction
-    public TextureElement setTexSize(int newTexWidth, int newTexHeight) {
-        this.textureWidth = newTexWidth;
-        this.textureHeight = newTexHeight;
+    public TextureElement setSrcSize(int width, int height) {
+        this.srcWidth = width;
+        this.srcHeight = height;
+
+        return this;
+    }
+
+    @LuaFunction
+    public TextureElement setTexWidth(int width) {
+        this.texWidth = width;
+
+        return this;
+    }
+
+    @LuaFunction
+    public TextureElement setTexHeight(int height) {
+        this.texHeight = height;
+
+        return this;
+    }
+
+    @LuaFunction
+    public TextureElement setTexSize(int width, int height) {
+        this.texWidth = width;
+        this.texHeight = height;
 
         return this;
     }
 
     @Override
     public void render(@NotNull InteractivePanelGraphics graphics) {
-        graphics.blit(key, x, y, (float) u, (float) v, width, height, width, height);
+        graphics.blit(key, x, y, width, height, (float) srcX, (float) srcY, srcWidth, srcHeight, texWidth, texHeight);
     }
 
     @Override
@@ -209,12 +245,14 @@ public class TextureElement extends Element {
         if (obj instanceof TextureElement other) {
             if (this.x != other.x) return false;
             if (this.y != other.y) return false;
-            if (this.u != other.u) return false;
-            if (this.v != other.v) return false;
+            if (this.srcX != other.srcX) return false;
+            if (this.srcY != other.srcY) return false;
             if (this.width != other.width) return false;
             if (this.height != other.height) return false;
-            if (this.textureWidth != other.textureWidth) return false;
-            return this.textureHeight == other.textureHeight;
+            if (this.srcWidth != other.srcWidth) return false;
+            if (this.srcHeight != other.srcHeight) return false;
+            if (this.texWidth != other.texWidth) return false;
+            return this.texHeight == other.texHeight;
         }
         return false;
     }
