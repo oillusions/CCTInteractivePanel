@@ -8,6 +8,7 @@ import cn.oillusions.cct_ipanel.content.interactive_panel.element.LabelElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.RectElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.TextureElement;
 import cn.oillusions.cct_ipanel.content.interactive_panel.element.TooltipElement;
+import cn.oillusions.cct_ipanel.foundation.InteractivePanelStructure;
 import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.peripheral.IPeripheral;
 import org.jetbrains.annotations.NotNull;
@@ -28,7 +29,7 @@ public class InteractivePanelPeripheral implements IPeripheral {
         if (this.state != null) return this.state;
         var state = be.interactivePanelState();
         if (state == null) {
-            CCTInteractivePanel.LOGGER.warn("获取交互面板状态示例异常");
+            CCTInteractivePanel.LOGGER.warn("获取交互面板状态实例异常");
         }
         this.state = state;
         return state;
@@ -96,21 +97,8 @@ public class InteractivePanelPeripheral implements IPeripheral {
     }
 
     @LuaFunction(mainThread = true)
-    public int width() {
-        var structure = be.getStructure();
-        if (structure != null) {
-            return structure.width() * InteractivePanelBlockEntityRenderer.RENDER_RESOLUTION;
-        }
-        return 0;
-    }
-
-    @LuaFunction(mainThread = true)
-    public int height() {
-        var structure = be.getStructure();
-        if (structure != null) {
-            return structure.height() * InteractivePanelBlockEntityRenderer.RENDER_RESOLUTION;
-        }
-        return 0;
+    public InteractivePanelStructure structure() {
+        return be.getStructure();
     }
 
     @LuaFunction(mainThread = true)

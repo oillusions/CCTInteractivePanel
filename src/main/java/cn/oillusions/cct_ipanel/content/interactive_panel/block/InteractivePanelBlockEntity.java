@@ -119,16 +119,11 @@ public class InteractivePanelBlockEntity extends BlockEntity {
 
         var structure = new InteractivePanelStructure(origin, end, ID);
 
-        if (level instanceof ServerLevel serverLevel) {
-            for (var member : members) {
-                member.structure = structure;
-                member.stateID = structure.stateID();
+        for (var member : members) {
+            member.structure = structure;
+            member.stateID = structure.stateID();
+            if (level instanceof ServerLevel serverLevel) {
                 serverLevel.sendBlockUpdated(member.getBlockPos(), member.getBlockState(), member.getBlockState(), Block.UPDATE_CLIENTS);
-            }
-        } else {
-            for (var member : members) {
-                member.structure = structure;
-                member.stateID = structure.stateID();
             }
         }
     }

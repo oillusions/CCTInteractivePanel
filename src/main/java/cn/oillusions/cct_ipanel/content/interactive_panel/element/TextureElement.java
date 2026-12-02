@@ -71,7 +71,7 @@ public class TextureElement extends Element {
             0, 0,
             0, 0,
             16, 16,
-            16, 16,
+            0, 0,
             16, 16
         );
     }
@@ -175,6 +175,7 @@ public class TextureElement extends Element {
     public TextureElement setHeight(int height) {
         this.height = height;
 
+
         return this;
     }
 
@@ -211,6 +212,9 @@ public class TextureElement extends Element {
     @LuaFunction
     public TextureElement setTexWidth(int width) {
         this.texWidth = width;
+        if (srcWidth == 0) {
+            srcWidth = width;
+        }
 
         return this;
     }
@@ -218,6 +222,9 @@ public class TextureElement extends Element {
     @LuaFunction
     public TextureElement setTexHeight(int height) {
         this.texHeight = height;
+        if (srcHeight == 0) {
+            srcHeight = height;
+        }
 
         return this;
     }
@@ -226,6 +233,12 @@ public class TextureElement extends Element {
     public TextureElement setTexSize(int width, int height) {
         this.texWidth = width;
         this.texHeight = height;
+        if (srcWidth == 0) {
+            srcWidth = width;
+        }
+        if (srcHeight == 0) {
+            srcHeight = height;
+        }
 
         return this;
     }

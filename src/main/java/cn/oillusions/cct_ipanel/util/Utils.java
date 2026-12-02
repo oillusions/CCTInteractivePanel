@@ -28,23 +28,25 @@ public class Utils {
     }
 
     public static int u(@NotNull BlockPos blockPos, @NotNull Direction facing) {
-        switch (facing.getAxis()) {
-            case Y -> { return blockPos.getX(); }
-            case Z -> { return blockPos.getX(); }
-            case X -> { return blockPos.getZ(); }
+        switch (facing) {
+            case UP, WEST -> { return blockPos.getZ(); }
+            case DOWN, EAST -> { return -blockPos.getZ(); }
+            case SOUTH -> { return blockPos.getX(); }
+            case NORTH -> { return -blockPos.getX(); }
         }
         return 0;
     }
 
     public static int v(@NotNull BlockPos blockPos, @NotNull Direction facing) {
-        switch (facing.getAxis()) {
-            case Y -> { return blockPos.getZ(); }
-            case Z -> { return blockPos.getY(); }
-            case X -> { return blockPos.getY(); }
+        switch (facing) {
+            case UP -> { return -blockPos.getX(); }
+            case DOWN -> { return blockPos.getX(); }
+            case SOUTH, NORTH, EAST, WEST -> { return blockPos.getY(); }
         }
         return 0;
     }
 
+    @NotNull
     public static AreaPos uv(@NotNull BlockPos blockPos, @NotNull Direction facing) {
         return new AreaPos(u(blockPos, facing), v(blockPos, facing));
     }
